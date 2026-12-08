@@ -137,4 +137,61 @@ Here is a example of Instance name:
 - **Compute Optimized**: batch proccess, media transcoding, machine learning, HPC demanded or HP web server
 - **Memorey Optimized**: HP databases, distributed web scale web cached storage, in-memory DB optimized for business intelligent, real-time proccessing of big unstructured data
 - **Storage Optimized**: high frequncy OLTP, Relational & NoSQL DB, cache for in-memory DB, Data warehouse, Distribute file systerms
+---
+<br>
 
+13. Security groups only contains **`allow`**. It is composed of **inbound** and **outbound**.
+1. **Security groups rules can reference by ip or by other security groups**, we will talk about it later.
+1. WTF is **Security Groups can reference by security groups?** If instances are in some SG, when you reference that Security group into your new Security Groups, it will allow traffic from that security groups.
+![alt text](image-1.png)
+1. Security Groups are basically a "firewall" for EC2 instances.
+1. Something about Security Groups:
+- It is n to n between EC2 instance and Security Groups 
+- Every Security Group is locked down to region/VPC
+- EC2 don't know the exist of Security Group, is a "outside firewall" on switches
+- you should maintain a seperated security group for ssh
+- **if applications timeout**, mostly is your security groups issue
+- **if application connection refused**, is your app issue
+- **all inbound traffic is blocked by default**
+- **all outbound traffic is authorised by  default**
+18. ports: 22 for SSH and SFTP, 21 for FTP,80 443, 3389 for rdp, 3306
+1. EC2 instance connection only works for AWS Linux2 ?
+1. **NEVER EVER** enter your credantial on a EC2 instance, it will let every one who access this account is able to access all the resources, so IAM Roles comes to place.
+1. A IAM Role is attached to a EC2 instances or sth else, it showes trust policy(who can use) and permission policy(use what, how) to eliminate usage, instead of just log in with credantials.
+<br>
+
+## Instances Purchasing Options 
+- On-Demand: short works, on shot, pay by seconds
+- Reserved (1&3 years): long workloads (Reserved Instances) and flexible (Convertible Reserved Instances)
+- Saving plans (1&3 years): commitment to the amount of usage for long workloads
+- Spot instances: cheap as fuck, short workloads but can lose instance(less reliable)
+- Dedicated Host: book an entire physical server **with hypervisor**, controll instances placement
+- Dedicated Instance: no other customers will share your hardware of your instacnes
+- Capacity reservation: reserve capacity in a specific **` AZ `** for any duration, not REGION
+
+**Lets talk about each of them**:
+- On-Demand: Cost the most but no upfront payment, **recommended for short-term and uninterrupted workloads,where you can't predict the behave**
+
+- Reserved (1&3 years): a period contract of how long you use for discount, you can't cancel but you can sell this contract on the market. It is more like a financal product. 
+
+  **Period can be 1 or 3 years**; **Upfront: No, Partial, All**
+
+  **` Reserved Instance's Scope `**:`regional` or `zonal`
+
+  Recommend for steady-state usage app (DataBase like)
+
+  **Convertible Reserved Instance** is less discount but enable you to change EC2 instance type, famliy, OS, scope and tenancy.
+
+- Saving plans (1&3 years): charge you the same money for every hour, if you use more than commitment, AWS will charge you the same price of On-Demand Instances
+
+  locked to a specific instance family and region, but flexible across instance size, os and tenancy
+
+- Spot instances: useful for workloads that resilient to failure 
+
+- Dedicated Host: compliance requirements and BYOL (bring your own licence), On-Demand or Reserved  
+- Dedicated Instance: share hardware within the same account but no control over instance placement, **it will not promise for the same HOST ID and hardware**
+- Capacity reservation: No time commitment or billing discount, just make sure you always have access to On-Demand Instance. For example, Black Fridays or double 11. **Different from Reserved**, it is more like a **Insurance for abundant of EC2 instance**.
+
+  In lots of cases, it is recommended to use it with Regional Reserved Instance and Saving Plans to benifit from biling discounts.
+  ![what suit for me](image-3.png)
+  ![Dedicated Instances versus Dedicated Host](image-2.png)
