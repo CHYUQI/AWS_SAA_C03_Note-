@@ -195,3 +195,27 @@ Here is a example of Instance name:
   In lots of cases, it is recommended to use it with Regional Reserved Instance and Saving Plans to benifit from biling discounts.
   ![what suit for me](image-3.png)
   ![Dedicated Instances versus Dedicated Host](image-2.png)
+
+22. ipv4 are now charged for 0.005$/hour, but new account has 750hours/month of free tier. **Only EC2 instances can retrive free IPV4 usage.**
+1. But if you use ELB, in that case every Public IPv4 is required for every AZ, there is no free tier, keep that in mind.
+1. RDS IPv4 has no free IPV4 as well.
+1. Ipv6 seems free.
+1. IPAM (Amazon VPC IP Address Manager) is the dashboard for your all ip addresses.
+
+1. **Spot Instances**:
+- Define max spot price and get your instance, if current spot price > max:
+- either you stop or terminate your instances in 2 minuts grace period
+- prices varies from time to time based on capacity and offer
+- **If you want to stop your Spot Instance**, you should cancel Spot Request first, **then stop your instance**. Otherwise, your persistent spot request will launch your instance all the time.
+- Spot Fleet = a set of Spot instance + On-Demand Instances, it will try to meet target capacity with price constrains:
+  - define possible launch pool with instances types, os, AZ
+  - you can have mutiple launch pools for spot fleet to choose from
+  - fleet will stop launching instance when reaching capacity or budget
+- Strategies:
+  - lowestPrice: low cost, short works
+  - diversified: long workloads and availability
+  - capacityOptimized
+  - priceCapacityOptimized(recommended): find the pools with highest capacity available, then select the dirt cheap one of them. Usally use this for all works.
+- Basically Spot Fleet is a automation for you to request Spot Instacne in lowest price.
+- Besides, `OneTime` will not restart a new instance when you terminate one, but `Persistent` will do, because is a state machine.
+
