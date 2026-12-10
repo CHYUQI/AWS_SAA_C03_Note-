@@ -66,7 +66,7 @@
 <br>
 <br>
 
-# Chapter 2: EC2
+# Chapter 2: Basic EC2 Concept And Usage
 1. EC2 is a IaaS service.
 1. Don't confuse EC2 to ECS, although they are the same services from differnt companies.
 1. EC2 stands for elastic compute cloud.
@@ -219,3 +219,44 @@ Here is a example of Instance name:
 - Basically Spot Fleet is a automation for you to request Spot Instacne in lowest price.
 - Besides, `OneTime` will not restart a new instance when you terminate one, but `Persistent` will do, because is a state machine.
 
+28. **Placement Groups**: typically you let AWS control where your instances are placed
+- `cluster `: all instance are placed (grouped) in one single AZ for high performance and low latency but at high risk and low availability. **good for big data calculation**
+- `spread`: spread all your instances can spread across all AZs in one region, maximum 7 instance per AZ, because in `spread`, every instance get different physical hardware for risk redution and high availability. **great for critical applications**
+- `partition`: Up to 7 partition per AZ, each partition get its own physical hardware, just like spread. But in partitions, you cam create multiple instances, up to 100 EC2 instancs, partitions are isolated from failure. **best for distribute applications like *HADOOP*, *Kafka*, *Hbase* and more **
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 3: Breakdown of EC2 components and VPC introdution
+1. **`ENI`**: Elastic Network Interfaces, it's a logical component IN the vpc that represent a virtual network card
+1. ENI has multiple attribute:
+- Primary private IPV4 and nultiple secondary IPV4s
+- one elastic IP per private ipv4
+- one public ipv4
+- multiple security groups attached
+- a mac address
+2. **ENI are bound to specific `AZ`!**
+1. **Secondary** ENI can be removed and atteched to other instances within an AZ, for failover.
+![alt text](image-4.png) 
+- if a instance fail, you can move that eni to a new instancs for failover
+
+4. EC2 Hibernate is to put RAM into EBS, when you start again, it put that stuff in to the ram.
+1. EBS is a network drive that you can attached multiple of them to the running  instances, it may has latency. It can be detached and attached.
+1. EBS is locked down to AZ, to move across AZ, you should snapshot it first.
+1. EBS should be provisioned ahead.
+1. EBS can be deleted on termination, the detached EBS volume would not be deleted by default.
+1. **snapshot** is a backup for your EBS.
+1. Snapshot cam be move across AZ or region
+1. features of EBS:
+- EBS Snapshot Archieve: cheaper, but longer time to restore
+- Recycle Bin for EBS Snapshot: you can specify retention
+- FSR(fast snapshot restore): expensive but fucking quick
+12. **`AMI`**: Amazon Machine Image: customed iamge for EC2 images. They are build for regions, but can be moved across region
+1. AMI TYPES : public, your own, marketplace, it's the same as aliyun.
+1. you can build your AMI based on your current running instance
