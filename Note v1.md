@@ -233,7 +233,7 @@ Here is a example of Instance name:
 <br>
 <br>
 
-# Chapter 3: Breakdown of EC2 components and VPC introdution
+# Chapter 3: Breakdown of EC2 components EBS&EFS
 1. **`ENI`**: Elastic Network Interfaces, it's a logical component IN the vpc that represent a virtual network card
 1. ENI has multiple attribute:
 - Primary private IPV4 and nultiple secondary IPV4s
@@ -260,3 +260,25 @@ Here is a example of Instance name:
 12. **`AMI`**: Amazon Machine Image: customed iamge for EC2 images. They are build for regions, but can be moved across region
 1. AMI TYPES : public, your own, marketplace, it's the same as aliyun.
 1. you can build your AMI based on your current running instance
+1. **`EC2 Instance store`** is on hardware connected for high performance
+1. **EBS Volume Types** there are 6 different types:
+- for SSDs:
+  - gp2/gp3: general purpose
+  - io1/io2 Block Express: Highest performance for mission-critical low-latency or high-throughput workloads
+- for HDDs:
+  - st1: low cost EBS volume for frequntly access and throughput-insensive workloads
+  - sc1: dirt cheap but trash
+17. EBS volumes are various in size|throughput|IOPS
+1. **Only SSD can be used as boot volume**    
+1. Only io1/io2 EBS volume can be attached to multiple EC2 instances: EBS-Multi-Attach, for higher application availbility and concurrent. Up to 16 EC2 instance per instance.
+1. EBS Encrypiton leverage keys from KMS(AES 256)
+1. usally you should encrypt a EBS Snapshot, then create a new volume from that snapshot and finally attached the new encrypted volume to your instances.
+1. **`EFS`**: Elastic File System, manage NFS (network file system)
+1. EFS can be mounted on many EC2 instances
+1. **EFS works across AZ**.
+1. EFS are Expensive as hell, but highly available and great for web serving and data sharing
+1. EFS use NFSv4.1 protocol
+1. **USE Security Groups attached to EFS to controll access** EFS is serverless, the reason why they are expensive because they copy across multiple AZs.
+1. EFS only compatible with LINUX based AMI
+![summary of EBS](image-5.png)
+![summary of EFS](image-6.png)
