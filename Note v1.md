@@ -338,3 +338,84 @@ Here is a example of Instance name:
 3. metric to scale on: CPU utilization, RequestCountPerTarget, Average Network in/out, Any custom metirc
 1. default cooldown period is 5 minuts
 1. use public AMI for faster deployment and flexible cooldown times 
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 5: RDS and Aurora
+
+1. RDS provide Postgres, MySQL, MariaDB, Oracle, DB2, SQL Server, Aurora as Engine
+1. RDS provide SAS(Storage Auto Scaling)
+1. **RDS Read Replicas** for read scalability
+- up to 15 replicas (if plus 1 main node, that is 16)
+- replicas can be cross AZ or cross region
+- replications are async
+- repilcas can be promoted to their own DB
+- **RDS Read Replicas typical usage**: production application is already use the main data base, but a new report application wants to use the same DB, but the DB has taken yoo much load = use RDS Read Replicas
+- Read Replicas only works for **READ**! (SELECT IN SQL) 
+- If RDS Read Replicas are within the same region, it's free for network cost
+
+4. **RDS multi AZ** for Disaster Recovery, is sync replication.
+1. RDS Multi AZ use one DNS name for all RDS  across az for automatically failover, **it's not for scalingt**, although RDS Read Replicas across AZs can be used for DR 
+1. RDS from single AZ to multi AZ is a zero down time operation, just click modify
+- snapshot first
+- use that snapshot to create new RDS in differen AZ
+- sync these two RDSs
+7. RDS still rely on EC2 instances while you dont need to worry about it. It's a PAAS service.
+1. RDS Custom can let use access that underlaying OS and EC2 instacne
+
+1. **Aurora** is AWS own SQL engine and it's cloud native, so it is HA native.
+1. As metioned ahead, HA native: Aurora make 6 copies of your data across 3 AZ:
+  - 4 copies out of 6 needed for write
+  - 3 out of 6 needed for read
+  - self healing with peer to peer replication
+  - storage is striped across 100s of volumes
+  - (kind of like Polar DB) It has master node, multiple replicas up to 15
+  - support cross region repilcation
+11. Aurora Cluster is kind of like Polar DB, master node WR, replicas for R only, all the replicas is connected to an ELB
+1. Aurora **Advanced feature**:
+- Auto Scaling
+
+- ![alt text](image-15.png)
+
+- Custom Endpoints : define a subset of Aurora instances as a custom endpoint
+
+- ![alt text](image-17.png)
+
+- Aurora Serverless: no worry of instances spec or scaling, just simp
+- Global Aurora: One primary region for WR, up to 5 secondary regions for read only, up to 16 instances per secondary region. **Typical cross-region replication takes less than 1 sec**
+
+- Aurora Machine learning:
+ ![alt text](image-18.png)
+
+13. **RDS Backup**: 
+- Automated backups: daliy and the transcation logs are backed-up by RDS every 5 mins. These backups can be retained up to 35 days
+- Manual Snapshots: retaintion of backup for as long as you want (a trick using snapshot to replace stopped RDS for way less cost)
+
+14. **RDS & Aurora Restore Options**:
+- create a new database
+- restore MySQL Database from S3: create a backups from an on-premises database, then store it in S3, finally restore a new MYSQL RDS database from the backup files in the S3 (if wants to restore MySQL compatible Aurora cluster, backup your on-premises DB using Percona XtraBackup)
+
+15. **Aurora Database Clonning**: using copy-on-write for faster than snapshot and create a new DB. Copy-on-write protocol is an incremental storage method using the same current RDS volume than adding extra volume
+
+1. RDS and Aurora Security:
+![alt text](image-19.png)
+
+1. You can use `RDS proxy` to handle many connections a the same time to reduce RDS stress and increse performance while minimizing open connection
+- serverless, HA
+- **RDS proxy only works on private subnet** and enforce IAM Authentication for DB
+- serverless service need this stuff like `lambda functions`
+![alt text](image-20.png)
+
+18. Elastic Cache: Cache your RDS, your app logs or user session 
+- Redis or Memcached
+- ![alt text](image-21.png)
+
+19. Typical Redis use case: gaming real time leaderboard
+- ![alt text](image-22.png)
