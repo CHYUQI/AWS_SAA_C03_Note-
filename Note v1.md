@@ -419,3 +419,37 @@ Here is a example of Instance name:
 
 19. Typical Redis use case: gaming real time leaderboard
 - ![alt text](image-22.png)
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 6: DNS and Router
+1. DNS domain: ![alt text](image-23.png)
+1. Router 53 is a HA, scalable, fully  managed and Authoritative DNS and Domain Registrar, also provide health check of your resources.
+1. only services provide 100% SLA (HOW??!)
+1. `Records`: How you want to route your trafiic for a domain
+- Domain/subDomain
+- Record Type - e.g. A, CNAME, AAAA
+- Value - e.g. 12.34.56.78
+- routing policy
+- TTL
+- Records types: A/AAAA/CNAME/NS  
+
+5. `A` maps a hostname to ipv4
+1. `AAAA` maps a hostname to ipv6
+1. `CNAME` maps a hostname to another hostname, but can't create a CNAME record for a TLD
+1. `NS` Name Server for Host Zone
+1. **Host Zone** is a container that define how to route traffic to a domain and its subdomains: Public for internet, Private for vpc(e.g. access.cauc.com)
+1. `TTL` Time to live . In the TTL, clients would cache the result of the records and **do not send new queries to the authoritative DNS server (Route 53)** until the TTL expires.
+- high TTL: less traffic but might be outdated 
+- low TTL: expensive
+- TTL is **madatory** for any DNS records except Alias
+
+11. CNAME and Alias: CNAME point hostname to hostname, alias point hostname to an AWS resource **except** EC2 DNS name and RDS Aurora
+1. Alias is free and CAN be used on root domain
