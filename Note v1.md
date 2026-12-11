@@ -282,3 +282,59 @@ Here is a example of Instance name:
 1. EFS only compatible with LINUX based AMI
 ![summary of EBS](image-5.png)
 ![summary of EFS](image-6.png)
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 4: High Availablity And Scalability
+
+## ELB for High Availablity
+1. AWS call their LB ELB, it's a no brain service and cost a fraction of money.
+1. ELB is integrated to EC2, EC2 ASG, ECS, ACM, cloudwatch, router53, WAF, AWS GA and so on
+1. Types of ELB:
+- CLB: classic, HTTP/S TCP SSL (L7)
+- ALB: application, HTTP/S WEBSOCKET (L7)
+  - ALB is great for micro services and container based app, it routing based on URL
+  ![alt text](image-7.png)
+  ![alt text](image-8.png)
+- NLB: network, TCP TLS UDP (L4)
+  - NLB can balance ALB
+  ![alt text](image-9.png)
+  ![alt text](image-10.png)
+- GWLB: gateway, IP Protocol (L3)
+  - it can LB 3rd party services
+  ![alt text](image-11.png) 
+4. `Session Affiniy` or Sticky Sessions is mean that the same client always get service from the same server or instance. Except GWLB, rest of ELB are availble.
+1. CLB, ALB use cookies to do that.
+1. Application based cookies: **custom cookies** and **Application cookies**
+1. Duration based cookies: generate by loadbalance
+1. **`Cross Zone Load Balancing`** CLB ALB would not charge for CZLB, but NLB GWLB does
+![alt text](image-12.png)
+
+1. **`SSL`**: allow your client and load balancer to be encrypted in transit (in flight encrytion)
+1. **`TLS`**: newer veriosn of SSL, stands for *Transport layer Security*
+1. You should attach certification from Certifcate Authorities to load balancer
+
+1. **`SNI`** server name indication
+- SNI solves the problem of loading multiple SSL certification onto one web server to serve multiple websit
+- SNi ONLY Works for ALB and NLB and CloudFront
+- ![alt text](image-13.png)
+
+1. Conection Drainning is basically a Health cheack, it let unhealthy instance finishs in-flight jobs or request before de-registering 
+
+## Auto Scaling Groups for Scalability
+1. ASG is pretty much the same as you have learned before.
+- ![alt text](image-14.png)
+2. policies of ASG: 
+- Dynamic
+- Schedule
+- Predictive
+
+3. metric to scale on: CPU utilization, RequestCountPerTarget, Average Network in/out, Any custom metirc
+1. default cooldown period is 5 minuts
+1. use public AMI for faster deployment and flexible cooldown times 
