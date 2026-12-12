@@ -453,3 +453,20 @@ Here is a example of Instance name:
 
 11. CNAME and Alias: CNAME point hostname to hostname, alias point hostname to an AWS resource **except** EC2 DNS name and RDS Aurora
 1. Alias is free and CAN be used on root domain
+1. **`Router53`**: a DNS, support these routing policies:
+- **Simple**: route traffic to a single records or multiple records , A or AAAA, but single Alias. Simple dose not have health check.
+- **Weighted**: DNS records must has same name and types  
+- **Latency-based**: redirected to the resource that has lowest latency
+- **Failover**: automatically routing DNS records to the healthy ones. One primary and multiple secondary
+- **Geolocation**: based on the user where they are located. You should create a default records for it, kind of like switch-case.
+- **Geoproximity**: route the traffic based on your bias of region
+- **ip based**: EZ for performance enhancing and reduce network costs
+- **Multi-Value**: routing traffic to multiple resources
+14. Health Check of Router53 only works for public resources.
+1. Multiple global health checker check the endpoint, support many protocol. If less than 18 percents of checker reported that endpoint is healthy, than router53 would mark that endpoint as unhealthy
+1. Calculated Health Checks: combine all the health check to the parent health check. Usally for performing maintances the websit without letting all your health checker to fail
+1. **IF you want health check your private endpoints**: setup a CloudWathcer Alarm in side your VPC to moniter your subnet, than use health checks on your CW
+1. Domain Regitar vs DNS Service: buying a domain nam usally provides you a DNS service to manage DNS records
+1. Route 53 Resolver is the default server to answer the DNS queries for local domain names of EC2 instances, private hosted zone or else
+1. Hybrid DNS is connecting your on-premises DNS server to the Router53 Resolver for the situation like: you create a VPN or DX connection between your on-premises VPC and cloud VPC, you don't want to access AWS resources in ip but your local DNS can't route your hostname to cloud VPC IP. So you need a `Resolver Inbound Endpoint` that allows your DNS resolve domain names for AWS resources and records in Private Hosted Zone
+1. If backwards, using `Resolver Outbound Endpoint`.
