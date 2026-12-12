@@ -635,3 +635,13 @@ the edge locations send traffic to your application
 | **Cross-Region Sub-Minute Failover** (bypass DNS caching) | **AWS Global Accelerator** | Instant BGP Anycast rerouting to healthy Regions (< 30s), unaffected by DNS TTL caching |
 | **Accelerating Private EC2 Instances** (without public IPs) | **AWS Global Accelerator** | Routes public edge traffic directly to private-subnet EC2 instances inside a VPC |
 
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 10: AWS Snowball
