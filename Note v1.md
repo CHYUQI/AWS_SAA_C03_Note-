@@ -517,7 +517,8 @@ Here is a example of Instance name:
 - ![alt text](image-28.png)
 9. Bucket Policies:
   ![alt text](image-29.png)
-1. S3 can host a static websit and have them accessible to the internet
+
+1. **S3 can host a static websit and have them accessible to the internet**
 1. Versioning prevents unintented deletion.
 1. **S3 Replication**: CRR ans SRR (C for CROSS REGION, S for SINGLE REGION)
 - must enable versioning
@@ -538,4 +539,54 @@ Here is a example of Instance name:
 - ![alt text](image-31.png)
 - ![alt text](image-32.png)
 - S3 Express One Zone: single AZ but high performance
+- ![alt text](image-33.png)
 
+14. **S3 Lifecycle Rules**: Transaction or Expiration
+  ![alt text](image-34.png)
+1. S3 payments consist of bucket owner and requester: Usally the owner pays for the bucket and networking, but sometime requester need to pay the networks fee
+1. **Event Notifications**: when S3 storage do sth, it will send notifications to your SNS, SQS or lambda
+1. it is kind of like DB TRIGGER
+  ![alt text](image-35.png)
+1. all the events of S3 eventually goes to `Event Bridge`, where you can set rules to send the events to 18 different AWS services
+1. To increse S3 performance:
+- for upload: partition and pararell 
+- for download: byte-range fetch or pararell, and edge locations
+
+20. Bathc Operations in S3:
+  ![alt text](image-36.png)
+1. **S3 storage lens**: Aggragate datas for many uses:
+![alt text](image-37.png)
+1. Metrics of Lens:
+- Summary Metric: for gernal insight about your S3 storage to identiy bucket usage and prefix usage
+- Cost Optimization Metrics: Provide insights to manage your budget
+- Data Protection Metric: identifying buckets that dont follow data-protection metrics
+- Access-Management Mectric
+- Evetn
+- Performance
+- Activity
+- Detailed Status Code
+23. Object Encryption:
+  ![alt text](image-38.png)
+1. S3 Encryption SSE-S3: AWS has the AES256 KEY FOR you, it is default. You should access the S3 with correct header
+1. S3 Encryption SSE-KMS: you have the key and managed by AWS KMS, using CloudTrail Audit
+1. SSE is all server-side encrypted
+  ![alt text](image-39.png)
+1. using sse-kms may lead to lower throughput performance.
+1. SSE-C: the key is managed by 3rd party, HTTPS is required
+1. Client-Side encryption: ![alt text](image-40.png)
+1. Encryption in flight: SSL TLS
+1. Force Encryption in Transit: ![alt text](image-41.png)
+1. **`CORS`**: Cross-Origin Resource Sharing, it is a browser rules
+1. **Origin** = scheme(protocol)+host(domain)+port
+- you are visiting A server, the script from A ask for the resource from B server. 
+At this point, your browser need to send a **Preflight Request** with OPTIONS/,
+the B server can do **Preflight Request** only when CORS is allowed and ACAO is in the list
+![alt text](image-42.png)![alt text](image-43.png)
+34. MFA Delete is a Feature for S3.
+1. S3 Access Logs: the logs would be logged into another same region S3 bucket
+1. Presigned-URL is for temporary access to the private S3 which has expiration for the user not the owner.
+1. Glacier Vault lock: Object can't be deleted
+1. Objectlock: when versioning is enabled, can set the version that can't be deleted![alt text](image-44.png)
+1. S3 Access Point: ![alt text](image-45.png)
+  ![alt text](image-46.png)
+1. S3 lambda Access Point: ![alt text](image-47.png)
