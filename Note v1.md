@@ -470,3 +470,72 @@ Here is a example of Instance name:
 1. Route 53 Resolver is the default server to answer the DNS queries for local domain names of EC2 instances, private hosted zone or else
 1. Hybrid DNS is connecting your on-premises DNS server to the Router53 Resolver for the situation like: you create a VPN or DX connection between your on-premises VPC and cloud VPC, you don't want to access AWS resources in ip but your local DNS can't route your hostname to cloud VPC IP. So you need a `Resolver Inbound Endpoint` that allows your DNS resolve domain names for AWS resources and records in Private Hosted Zone
 1. If backwards, using `Resolver Outbound Endpoint`.
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 7: Solutions Architectures
+
+1. Stateless Websit
+1. **`Elastic Beanstalk`**: deploy same architecture reusing the components you used before. You developer just write codes. **Beansatlk** itself is free.
+1. Conponents of Elastic Beanstalk:
+- ![alt text](image-24.png)
+- ![alt text](image-25.png)
+4. Worker tier of elastic beanstalk has no access to the instances, you just read the messages from SQS queue
+1. Web tier of elastic beanstalk just like a tradition architecture which you can access your instances
+- ![alt text](image-26.png)
+- ![alt text](image-27.png)
+
+## This chapter just told you using ELB within your VPC then using ROUTER53 to route the traffic to your application. If stateful applications, just using RDS or Aurora, or even Elastic cache. Multi AZ is important for HA.
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 8: S3 Storage
+1. It is a bucket storage for backups and storage, DR, archieve, hybrid storage...
+1. Bucket storage is a thing that you are familiar with.
+1. S3 is a **region services**
+1. Object have a Key, the key is the full path of the object
+1. the key is composed of prefix and objectname
+1. max object size is 5tb, bigger than that using multi-part
+1. Objects have metadata, tags, vaesion id
+1. **S3 Security**:
+- User-based: IAM POLICIES
+- Resource-Based: Bucket-policies, Obejct ACL, Buket ACL
+- ![alt text](image-28.png)
+9. Bucket Policies:
+  ![alt text](image-29.png)
+1. S3 can host a static websit and have them accessible to the internet
+1. Versioning prevents unintented deletion.
+1. **S3 Replication**: CRR ans SRR (C for CROSS REGION, S for SINGLE REGION)
+- must enable versioning
+- copying is async
+- must give proper permissions to S3
+- CRR for compliance, lower latency access or replication
+- SRR for log aggregation, live replication between production and test accounts 
+- S3 Replication only replicates new objects. For replicating all the objects, using **Batch Replication**
+13. **Classe of S3:**
+- Standard
+- Standard Infrequent Access
+- One Zone Infrequnet Access
+- Glacier Instant Retrieval
+- Glacier Flexible Retrieval
+- Glacier Deep Archieve
+- Intelligent Tiering
+- ![alt text](image-30.png)
+- ![alt text](image-31.png)
+- ![alt text](image-32.png)
+- S3 Express One Zone: single AZ but high performance
+
