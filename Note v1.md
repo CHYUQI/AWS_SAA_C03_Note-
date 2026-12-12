@@ -537,7 +537,7 @@ Here is a example of Instance name:
 - Intelligent Tiering
 - ![alt text](image-30.png)
 - ![alt text](image-31.png)
-- ![alt text](image-32.png)
+- ![alt text](image-32.png) 
 - S3 Express One Zone: single AZ but high performance
 - ![alt text](image-33.png)
 
@@ -590,3 +590,48 @@ the B server can do **Preflight Request** only when CORS is allowed and ACAO is 
 1. S3 Access Point: ![alt text](image-45.png)
   ![alt text](image-46.png)
 1. S3 lambda Access Point: ![alt text](image-47.png)
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 9: CloudFront CDN
+1. Origins: S3 Buckets, VPC Origin(Private Only) or Custom Origin(HTTP)
+1. CloudFront at a high level:
+- CloudFront Edge Location
+- Client get the cache from the Edge Location before request the Origin
+- ![alt text](image-48.png)
+3. CloudFront vs S3 Cross Region Replication:
+- CloudFront CDN is basically a Edge network, and it caches files, great for static content **every where**
+- S3 Cross Region Replication has no caching and must be set up ahead **READ ONLY** but great for dynamic content **within a few the region**
+4. If you want to use ALB or EC2 instances as origin, **Using VPC origins** for everything in private.
+5. CloudFront cost various for the data per edge location based on the geographic location![alt text](image-49.png)
+1. Cache Invaildation: CloudFront doesn't know about the content has been updated,
+ so the client still gets the old cache untill TTL timeout, **but you can force refreshing all or partial using Cache Invalidation**
+ ![alt text](image-50.png)
+1. Unicast ip: one server holds one ip
+1. Anycast ip: multiple server hold same ip, and the clients route to the nearest one 
+1. Global Accelerator: minimize latency![alt text](image-51.png)
+1. In Global Accelerator, **2 Anycast IPs** are set for your application, they send traffic to edge locations, 
+the edge locations send traffic to your application
+1. GA is works with Elastic Ip, EC2 instances, ALB, NLB, public or private
+- provide consistent performance: route to lowest and fastest edge location, no issue with client cache
+- health checks: failover fast and great for DR
+- security: only 2 external IP need to  be whitelisted and DDoS protected from AWS shield
+12. GA vs CF: HTTP/S and cache everything else->CF; TCP/UDP and fixed IP->GA 
+![alt text](image-52.png)
+
+| Use Case / Exam Requirement | Preferred Service | Key Reason |
+| :--- | :--- | :--- |
+| **Static Content Delivery** (images, videos, JS/CSS caching) | **Amazon CloudFront** | Global edge caching reduces latency and origin bandwidth costs |
+| **Dynamic HTTP/HTTPS API Acceleration & S3 Protection** | **Amazon CloudFront** | Edge TLS termination + persistent connections over AWS backbone; native S3 OAC & edge AWS WAF |
+| **Non-HTTP/HTTPS Protocols** (gaming UDP, VoIP, IoT MQTT) | **AWS Global Accelerator** | Operates at L3/L4 with native **TCP / UDP** support (CloudFront only supports L7 HTTP/HTTPS) |
+| **Compliance / Firewall IP Whitelisting** (permanent static IPs) | **AWS Global Accelerator** | Provides **2 globally fixed static Anycast IPs** (CloudFront edge IPs change dynamically) |
+| **Cross-Region Sub-Minute Failover** (bypass DNS caching) | **AWS Global Accelerator** | Instant BGP Anycast rerouting to healthy Regions (< 30s), unaffected by DNS TTL caching |
+| **Accelerating Private EC2 Instances** (without public IPs) | **AWS Global Accelerator** | Routes public edge traffic directly to private-subnet EC2 instances inside a VPC |
+
