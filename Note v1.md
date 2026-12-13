@@ -644,4 +644,54 @@ the edge locations send traffic to your application
 <br>
 <br>
 
-# Chapter 10: AWS Snowball
+# Chapter 10: AWS data storages services
+1. **Snowball** is a highly secure, portable device to collect and process the data at the edge just like rolling a snowball, then mirgrate the data into AWS, up to petabytes of data.
+1. Snowball Edge storage/computing optimized: literally.
+![alt text](image-53.png)
+![alt text](image-54.png)
+![alt text](image-55.png)
+1. Snowball to Glacier: **Snowball** cannot import to Glacier directly, impport your data to S3 then run the lifecycle policies to make it become Glacier
+1. **FSx**: launch 3rd party file system on AWS in one AZ only
+- FSx for Windows: supports SMB and Windows NTFS, DFS, **CAN BE MOUNTED ON LINUX EC2**
+ ![alt text](image-56.png)
+- FSx for Lustre: FOR HPC and machine learning
+![alt text](image-57.png) 
+- FSx for NetApp ONTP: highest compatiblity
+![alt text](image-59.png)
+- FSx for open ZFS: only for ZFS
+![alt text](image-60.png)
+3. Scratch FSx: high burst temporary sigle zone copy
+1. Persistent FSx: Long-term replicated in same AZ
+![alt text](image-58.png)
+
+![alt text](image-61.png)
+
+1. **Storage gateway**: bridge between on-premise data and cloud 
+for DR, backup&restore, tiered storage, on-premise cache and low latency files access
+1. tpyes of Storage Gateway:
+- S3 file gateway
+![alt text](image-62.png)
+- Volume Gateway (BLOCK): usally for backup
+![alt text](image-63.png)
+- Tape Gateway: similar to volume gateway
+5. Storage Gateway **Must** be installed on your on-premise server
+![alt text](image-64.png)
+
+1. **AWS transfer family**: a service for transfer files to S3 or EFS using FTP **not API** (WHY?)
+1. **Data Sync**: Sync whatever data you want to from om-premise/other cloud to AWS or AWS TO AWS
+![alt text](image-66.png)
+1. if there is no networks for DataSync, using a Snowcone(preinstalled agent of DataSync) device to do syncronised data transfer
+
+## storage comparison:
+![alt text](image-67.png)
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 10: AWS data storages services
