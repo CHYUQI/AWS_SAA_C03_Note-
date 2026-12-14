@@ -913,3 +913,83 @@ Discussions on Micro Services
 1. Aurora is less maintain more flexibility
 1. DynamoDB is fast NoSQL **serverless** DB that can auto scalling capacity on-demand or provisioned
 1. DynamoDB can replace ElastiCache for TTL
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 16: Data Analysis
+## Athena
+![alt text](image-108.png)
+1. performance enhancing:
+    - Use columnar datd for cost savings(less sacn)
+    - compressed data
+    - Partition
+    - use larger files to minimize overhead
+1. Federated Query: Athena can query anywhere using a Lambda funtion call **Data Source Connector** to run Federated Query
+1. ![alt text](image-109.png)
+
+## Redshift 
+1. Based on Postgre but not for OLTP but **OLAP**
+1. Two modes: Provisioned cluster or Serverless cluster
+1. Has a SQL interface for performing the queries
+1. BI tools such as Amazon Quicksight or Tableau integrate with it
+1. vs Athena: faster queries / joins / aggregations thanks to indexes
+1. Redshift cluster: leader node and compute node:
+![alt text](image-110.png)
+1. Snapshots and DR:
+![alt text](image-111.png)
+1. copying to Rdshift: Data Firehose or S3 copy command or  EC2 instance JDBC driver
+1. Redshift Spectrum : sub agents of compute nodes
+## OpenSearch
+1. no brainer search without SQL gramma or caring about keys or fields in DB
+1. natively does not support SQL but you can use a pluging
+![alt text](image-112.png)
+![alt text](image-113.png)
+![alt text](image-114.png)
+
+<br>
+
+1. **Elastic MapReduce** or **EMR**: literally, hadoop
+
+1. **QuickSight**: business intelligent dashboard that can integrated pretty much everything
+![alt text](image-115.png)
+
+1. **AWS Glue**: glue the data from different sources into various format, serverless for ETL
+![alt text](image-116.png)
+
+1. **Lake Formation**: 
+    - Data Lake = central place to have all your data for analysis purpose
+    - Lake Formation help you build Data lakes fast
+    - combine structured and unstructured data in the data lake
+    - oobe blueprints: S3 RDS....
+    - fine-grain Access Control
+  ![alt text](image-117.png)
+1. Lake Formation is to centralize permission
+
+1. **MSK**: Managed Streaming service For Kafka
+![alt text](image-118.png)
+1. difference between kafka and kinesis:;
+![alt text](image-119.png)
+## Big Data Ingestion Pipeline
+1. We want the ingestion pipeline to be fully serverless
+1. We want to collect data in real time
+1. We want to transform the data
+1. We want to query the transformed data using SQL
+1. The reports created using the queries should be in S3
+1. We want to load that data into a warehouse and create dashboards 
+![alt text](image-120.png)
+1. loT Core allows you to harvest data from loT devices
+1. Kinesis is great for real-time data collection
+1. Firehose helps with data delivery to S3 in near real-time (I minute)
+1. Lambda can help Firehose with data transformations
+1. Amazon S3 can trigger notifications to SQS
+1. Lambda can subscribe to SQS (we could have connecter S3 to Lambda)
+1. Athena is a serverless SQL service and results are stored in S3
+1. The reporting bucket contains analyzed data and can be used by
+1. reporting tool such as AWS QuickSight, Redshift, etc ...
