@@ -731,5 +731,30 @@ up to 365 day retention, data cant be deleted from Kinese until expires
 ## SQS vs SNS vs Kinesis
 ![alt text](image-79.png)
 18. SQS SNS use proprietary protocols to messaging, what if you want to use other protocols?
-1. **Amazone MQ** comes to help, using open protocols, you need to consider HA 
+1. **Amazon MQ** comes to help, using open protocols, you need to consider HA 
 ![alt text](image-80.png)
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 12: Container
+1. Amazon **ECS** stands for elastic container service:
+- ECS-EC2 launch type: you must provision and maintain instances in the ECS cluster 
+- ECS-Fargate type: serverless
+![alt text](image-81.png)
+2. ECS has loader balanceer integrated: ALB supported, NLB recommanded only when high throughput and HP use cases or Pravate link paired
+1. ECS tasks uses EFS, FArget+EFS = serverless
+1. ECS service auto scalling is different from ASG, this shit auto scalling the count of tasks, using application scalling.
+1. if you want to scalling your cluster, using ASG or ECS cluster capacity provider, ECS CCP first.
+1. ![alt text](image-82.png) **example of severless processing images** using Event Bridge to trigger ECS task
+1.  Event Brigde is also used to cron or delay trigger ECS task
+1. ECS CCP can be used for SQS when SQS has more msg, ECS CCP will automatically scale up
+1. ECS task fail trigger EventBridge, then using SNS too send email to user
+1. AWS has its own Register of docker images call **ECR**
+1. **EKS** can be a alternitive for ECS for similar goal, but you don need to build your own control plane
