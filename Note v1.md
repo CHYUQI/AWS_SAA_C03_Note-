@@ -993,3 +993,36 @@ Discussions on Micro Services
 1. Athena is a serverless SQL service and results are stored in S3
 1. The reporting bucket contains analyzed data and can be used by
 1. reporting tool such as AWS QuickSight, Redshift, etc ...
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 17: Machine Learning SaaS
+1. Rekognition for image tag
+1. Transcribe for vocal to text
+1. Polly for text to vocal
+1. Translate
+1. Lex + Connect for Alexa like chat bot for phone
+1. Comprehend for NLP understanding (LM)
+1. Comprehend Medical for NLP PHI to diagram
+1. **SageMaker AI** for users to build their own ML model
+1. Kendra for "context7"
+1. Personalize
+1. Textract for text extract from pdf or images or so on
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 18: Monitoring
