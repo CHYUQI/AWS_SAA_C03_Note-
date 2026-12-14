@@ -694,4 +694,42 @@ for DR, backup&restore, tiered storage, on-premise cache and low latency files a
 <br>
 <br>
 
-# Chapter 10: AWS data storages services
+# Chapter 11: Messaging
+1. **SQS Queue** (Producer & Consumer)
+![alt text](image-68.png)
+1. SQS is used to decouple applications
+1. Attribute:
+- unlimited throughput, unlimited number of messages in the queue
+- default retention of message is 4 days, max 14
+- low lantency
+- 256kb max per msg
+4. can have dup msg
+1. can have no order msg
+1. **Producing Messages**: producer do that using SDK, the message will be in the queue untill consumer deleted it
+1. **Consuming Messages** : Consumer polls messages and processed it
+![alt text](image-69.png)
+it usally works with ASG![alt text](image-70.png)
+1. long polling: SQS consumer create a long request instead of request for multiple times
+1. FIFO SQS: seqeuncial send with limit throughput to remove duplicate
+1. If you want to use ASG with SQS, you need a CloudWatch metric and CloudWarch Alarm
+11. **sometimes too much inserts may cause data lost**: using SQS as a cache for DB
+![alt text](image-71.png)
+1. SQS commence to decouple front and backend
+1. **SNS Topuc** (Publisher & Subscriber) like
+![alt text](image-72.png)
+![alt text](image-73.png)
+1. **SNS + SQS fan out**: push one in SNS, receive in all SQS queues that are subscribers
+1. Message Filtering: JSON policies for filering msg sent to subscribers 
+![alt text](image-74.png)
+1. **Kinesis Data Streams**: Collect and store streaming data in **real-time**
+![alt text](image-75.png)
+up to 365 day retention, data cant be deleted from Kinese until expires
+![alt text](image-76.png)
+1. **Data Firehose** collect datas and cache them, clean or process them before batch write to detination
+![alt text](image-77.png)
+![alt text](image-78.png)
+## SQS vs SNS vs Kinesis
+![alt text](image-79.png)
+18. SQS SNS use proprietary protocols to messaging, what if you want to use other protocols?
+1. **Amazone MQ** comes to help, using open protocols, you need to consider HA 
+![alt text](image-80.png)
