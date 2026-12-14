@@ -758,3 +758,5 @@ up to 365 day retention, data cant be deleted from Kinese until expires
 1. ECS task fail trigger EventBridge, then using SNS too send email to user
 1. AWS has its own Register of docker images call **ECR**
 1. **EKS** can be a alternitive for ECS for similar goal, but you don need to build your own control plane
+1. **AWS App Runner**: no-brainer deployment using docker images
+1. **App 2 Container**: migrate .net or java app into docker container
