@@ -876,8 +876,8 @@ Discussions on Micro Services
 1. Asynchronous patterns: SQS, Kinesis, SNS, Lambda triggers (S3)
 1. Challenges with micro-services:
 1. repeated overhead for creating each new microservice,
-* issues with optimizing server density/utilization
-* complexity of running multiple versions of multiple microservices simultaneously
+    - issues with optimizing server density/utilization
+    - complexity of running multiple versions of multiple microservices simultaneously
 1. proliferation of client-side code requirements to integrate with many separate services.
 1. Some of the challenges are solved by Serverless patterns:
 1. API Gateway, Lambda scale automatically and you pay per usage
@@ -897,3 +897,19 @@ Discussions on Micro Services
 <br>
 
 # Chapter 15: Choose Database ?!
+## Database Types
+1. RDBMS (SQL/OLTP): RDS, Aurora - great for joins
+1. NoSQL: DynamoDB(~json), ElastiCache (Key/Pair like Redis), Neptune (graphs), DocumnetDB, Keyspace(for cassandra) - for multiple format and no SQL
+1. Object Store: S3/Glacier
+1. Data Warehouse (SQL Analytics/BI): Redshift(OLAP), Anthena, EMR
+1. Search: OpenSearch
+1. Graphs: Amazon Neptune - displays relationships between data
+1. Ledger: Amazon Quantum Ledger Database
+1. Time series: Amazon Timestream 
+
+## Some Extra after summary
+1. ElastiCache requires some code changes, great for web session caching but no SQL
+1. SQL like DB are great for traditional SQL query
+1. Aurora is less maintain more flexibility
+1. DynamoDB is fast NoSQL **serverless** DB that can auto scalling capacity on-demand or provisioned
+1. DynamoDB can replace ElastiCache for TTL
