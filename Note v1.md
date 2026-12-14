@@ -760,3 +760,73 @@ up to 365 day retention, data cant be deleted from Kinese until expires
 1. **EKS** can be a alternitive for ECS for similar goal, but you don need to build your own control plane
 1. **AWS App Runner**: no-brainer deployment using docker images
 1. **App 2 Container**: migrate .net or java app into docker container
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 13: serverless
+1. serverless means you don't need to manage the server or instances to build or deploy something
+![alt text](image-83.png)
+1. **Lambda** simple, just write code and simp ![alt text](image-84.png) cheap also
+1. basically Lambda is a PaaS
+1. some Lambda intigrations: ![alt text](image-85.png)
+1. Lambda limits **per region**
+  \
+  Execution:  
+- ram: 128mb to 10 gb
+- max execution time is 900 seconds
+- environment variables: 4kb max
+- disk capacity: 512mb to 10gb 
+- concurrency: 1000
+\
+  Deployment:
+- max compressed size: 50mb
+- max uncompressed size: 250mb
+- can use /tmp to load other files needed 
+- environment variables: 4kb max
+
+6. if you don't set a limit for concurrency, other lambda funtions in the same region could get throttled
+1. if you limit too much for the concurrency, some lambda functions may throttling 429 or 500, but the request will be in the queue for 6 hours
+1. **Provision Concurrency** used to deal with cold start
+1. **SnapStart**: pre init your functions, make it a snapshot for later
+1. ClondFront+Lambda@Edge :
+![alt text](image-86.png)
+1. **CloudFront Functions**: ![alt text](image-87.png)
+1. **Lambda@Edge**: ![alt text](image-88.png)
+![alt text](image-89.png)
+1. lambda is launched default outside your VPC
+1. Lambda in VPC: define a VPC ID, subnet and SG, then lambda will creata a ENI for lambda in your subnet![alt text](image-90.png)
+1. Lambda with RDS Proxy: to avoid too much connection, improve availability and security. This service need your Lambda deployed in your VPC because RDS Proxy is never public
+1. Invoke lambda functions from within your DB:
+![alt text](image-91.png)
+1. It is different from RDS Event Notification, more freedom and RDS Event Notification will not have any imformation about DATA, literally "event notification"
+1. **DynamoDB**: fully managed, HA, with replications across multiple AZs, **NO SQL**
+![alt text](image-92.png)
+1. DynamoDB is made of table, PK, infinity items, attributes for items(can be null or added over time)
+1. max item size is 400KB
+1. DynamoDB is great for rapidly evolve  schemes (fast as hell)
+1. R/W capacity mode:
+![alt text](image-93.png)
+1. DynamoDB Accelerator (DAX): cache for DynamoDB
+![alt text](image-94.png)
+1. DynamoDB Streams: when app do something on DynamoDB, it will send something, but different from kinesis
+![alt text](image-95.png)
+1. DynamoDB Gobal Table: cross Region
+1. DynamoDB ttl: delete the item when TTL attributes expire for eamples like session handling
+1. DynamoDB PITR ![alt text](image-96.png)
+1. DynamoDB and S3: ![alt text](image-97.png)
+1. API Gateway: create RestAPI to proxy request AWS resources ![alt text](image-98.png)![alt text](image-99.png)
+1. API Gateway Endpoint Types and Security:
+![alt text](image-100.png)
+![alt text](image-101.png)
+1. Step Functions: Orchestrate your lambda functions with DAG
+1. Amazon Cognito: give user outside AWS an identity to interact with our app or web
+![alt text](image-102.png)
+1. CUP (Cognito User Pools): simple serverless DB for identity
+![alt text](image-103.png)
