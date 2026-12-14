@@ -830,3 +830,70 @@ up to 365 day retention, data cant be deleted from Kinese until expires
 ![alt text](image-102.png)
 1. CUP (Cognito User Pools): simple serverless DB for identity
 ![alt text](image-103.png)
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 14: Cases of Serverless
+## Mobile Applications with cognito
+![alt text](image-104.png)
+1. Serverless REST API: HTTPS, API Gateway, Lambda, DynamoDB
+1. Using Cognito to generate temporary credentials to access S3 bucket
+with restricted policy. App users can directly access AWS resources this
+way
+1. Pattern can be applied to DynamoDB, Lambda ...
+1. Caching the reads on DynamoDB using DAX
+1. Caching the REST requests at the API Gateway level
+1. Security for authentication and authorization with Cognito
+<br>
+<br>
+
+## Serverless Websit bloger
+![alt text](image-105.png)
+AWS Hosted Website Summary
+
+1. We've seen static content being distributed using CloudFront with S3
+1. The REST API was serverless, didn't need Cognito because public
+1. We leveraged a Global DynamoDB table to serve the data globally
+1. (we could have used Aurora Global Database)
+1. We enabled DynamoDB streams to trigger a Lambda function
+1. The lambda function had an IAM role which could use SES
+1. SES (Simple Email Service) was used to send emails in a serverless way
+1. S3 can trigger SQS / SNS / Lambda to notify of events
+
+## Microservices (Docker)
+![alt text](image-106.png)
+Discussions on Micro Services
+
+1. You are free to design each micro-service the way you want
+1. Synchronous patterns: API Gateway, Load Balancers
+1. Asynchronous patterns: SQS, Kinesis, SNS, Lambda triggers (S3)
+1. Challenges with micro-services:
+1. repeated overhead for creating each new microservice,
+* issues with optimizing server density/utilization
+* complexity of running multiple versions of multiple microservices simultaneously
+1. proliferation of client-side code requirements to integrate with many separate services.
+1. Some of the challenges are solved by Serverless patterns:
+1. API Gateway, Lambda scale automatically and you pay per usage
+1. You can easily clone API, reproduce environments
+1. Generated client SDK through Swagger integration for the API Gateway
+
+## software updates offloading
+1. just using CloudFront CDN for that, CDN cache the update for you, dont care about ASG
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 15: Choose Database ?!
