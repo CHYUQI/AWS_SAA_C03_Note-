@@ -1117,8 +1117,8 @@ example for a ELB:
 <br>
 <br>
 
-# Chapter 19: Security
-## Organizations: organise multiple AWS account
+# Chapter 19: Security on Control and Access
+## Organizations: *organise multiple AWS account*
 1. Global service
 1. Allows to manage multiple AWS accounts
 1. The main account is the management account
@@ -1128,3 +1128,96 @@ example for a ELB:
 1. Pricing benefits from aggregated usage (volume discount for EC2, S3 ... )
 1. Shared reserved instances and Savings Plans discounts across accounts
 1. API is available to automate AWS account creation
+![alt text](image-138.png)
+1. Organizztional Units : groups of users
+![alt text](image-139.png)
+![alt text](image-140.png)
+1. Service Control Policies: control your OU access to resources
+1. SCP never viable for ROOT account
+![alt text](image-141.png)
+1. Tag Policies: consist the tag across OU
+![alt text](image-142.png)
+1. IAM Conditions 
+![alt text](image-143.png)
+![alt text](image-144.png)
+![alt text](image-145.png)
+![alt text](image-146.png)
+
+## IAM Roles vs Resource Based Policies
+![alt text](image-147.png)
+· When you assume a role (user, application or service), you give up your
+original permissions and take the permissions assigned to the role
+
+. When using a resource-based policy, the principal doesn't have to give
+up his permissions
+
+. Example: User in account A needs to scan a DynamoDB table in
+Account A and dump it in an S3 bucket in Account B.
+
+. Supported by: Amazon S3 buckets, SNS topics, SQS queues, etc ...
+
+![alt text](image-148.png)
+
+1, IAM Permission Policies
+![alt text](image-149.png)
+![alt text](image-150.png)
+## IAM POLICY 
+![alt text](image-151.png)
+
+## IAM Idenity Center
+1. one shot for all
+![alt text](image-152.png)
+![alt text](image-153.png)
+## AWS Windows AD services
+![alt text](image-154.png)
+![alt text](image-155.png)
+
+## AWS Control Tower
+1. **Create compliant and governed mulit-account environment** using **AWS Orgnazations**
+1. Guadrails
+![alt text](image-156.png)
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 20: Security on Encryption
+1. **Encryption in flight (TLS/SSL)**: encrypted before sending to ensure no MITM
+1. **Server-side encryption at rest**: data is encrypted to store and decrypted during sent
+1. **Client-side Encryption**: data is only encrypted by client and never decrypted by server
+
+## AWS KMS
+1. Anytime you hear"encryption" for an AWS service, it's most likely KMS
+1. AWS manages encryption keys for us
+1. Fully integrated with IAM for authorization
+1. Easy way to control access to your data
+1. Able to audit KMS Key usage using CloudTrail
+1. Seamlessly integrated into most AWS services (EBS, S3, RDS, SSM ... )
+1. Never ever store your secrets in plaintext, especially in your code!
+1. KMS Key Encryption also available through API calls (SDK, CLI)
+1. Encrypted secrets can be stored in the code / environment variables
+1. you never access to the keys, but using a API call to use it
+
+- **Key Types of KMS**
+  - Symmetric: Single AES256 for both encryption and decryption
+  - Asymmetric: Key Pairs, Public key for outsider to encrypt their data
+  ![alt text](image-157.png)
+- KMS keys are scoped in region
+![alt text](image-158.png)
+- **Key Policies**
+  - control access to KMS keys similar to S3 bucket policies
+  - differet from S3 policies, you cannot control access without policies
+  ![alt text](image-159.png)
+
+- **Multi-Region Keys**
+  - replica identical keys from the main region to others
+  - is used for encryption in the A region and decryption in B Region without re-encryptions or making API calls
+  - KMS Multi-Region are NOT global (Primary + Replicas)
+  - Each Multi-Region key is managed independently
+  - exmaples:
+  ![alt text](image-160.png)
