@@ -1221,3 +1221,60 @@ Account A and dump it in an S3 bucket in Account B.
   - Each Multi-Region key is managed independently
   - exmaples:
   ![alt text](image-160.png)
+
+- **S3 Replicate with Encryption**
+  ![alt text](image-161.png)
+
+## SSM Parameter Store
+1. Secure storage for configuration and secrets
+1. Optional Seamless Encryption using KMS
+1. Serverless, scalable, durable, easy SDK
+1. Version tracking of configurations / secrets
+1. Security through IAM
+1. Notifications with Amazon EventBridge
+1. Integration with CloudFormation
+![alt text](image-163.png)
+
+## AWS Secrets Manager
+1. different from SSM parameter store, this one can force rotation of secrets every N days 
+1. Automate generation of secrets on rotation (uses Lambda)
+1. Integration with Amazon RDS (MySQL, PostgreSQL, Aurora)
+1. Secrets are encrypted using KMS
+1. Mostly meant for RDS integration
+
+## AWS Certificate Manager (ACM)
+1. provision, manage and deploy TLS certificates for in-flight encryption
+1. cert for HTTPS
+![alt text](image-164.png)
+
+- to request a public cert:
+    ![alt text](image-165.png)
+- if you have your cert from elsewhere, there is no auto renewal for it
+ ![alt text](image-167.png)
+ ![alt text](image-168.png)
+ ![alt text](image-169.png)
+
+ ## WAF
+ - protect you @ L7
+ - can be deployed on ALB, API GATEWAY, CloudFront, Cognito user pool...
+ ![alt text](image-170.png)
+ ![alt text](image-171.png)
+
+ ## Shield 
+ - free DDoS protection
+ - optional DDoS Advanced
+
+ ## Firewall Manager
+ - Manange rules across all accounts in Organisation
+ 1. Security policy: common set of security rules
+1. WAF rules (Application Load Balancer, API Gateways, CloudFront)
+1. AWS Shield Advanced (ALB, CLB, NLB, Elastic IP, CloudFront)
+1. Security Groups for EC2, Application Load BAlancer and ENI resources in VPC
+1. AWS Network Firewall (VPC Level)
+1. Amazon Route 53 Resolver DNS Firewall
+1. Policies are created at the region level
+1. Rules are applied to new resources as they are created (good for
+compliance) across all and future accounts in your Organization
+
+## WAF vs Firewall Manager vs Shield 
+![alt text](image-172.png)
