@@ -1107,3 +1107,24 @@ Discussions on Micro Services
 ![alt text](image-136.png)
 example for a ELB:
 ![alt text](image-137.png)
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 19: Security
+## Organizations: organise multiple AWS account
+1. Global service
+1. Allows to manage multiple AWS accounts
+1. The main account is the management account
+1. Other accounts are member accounts
+1. Member accounts can only be part of one organization
+1. Consolidated Billing across all accounts - single payment method
+1. Pricing benefits from aggregated usage (volume discount for EC2, S3 ... )
+1. Shared reserved instances and Savings Plans discounts across accounts
+1. API is available to automate AWS account creation
