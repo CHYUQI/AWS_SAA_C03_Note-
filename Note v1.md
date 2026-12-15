@@ -1026,3 +1026,84 @@ Discussions on Micro Services
 <br>
 
 # Chapter 18: Monitoring
+## CloudWatch Metrics
+1. CloudWatch provides metrics for every services in AWS
+1. Metric is a variable to monitor (CPUUtilization, Networkln ... ) 
+1. Metrics belong to namespaces
+1. Dimension is an attribute of a metric (instance id, environment, etc ... ).
+1. Up to 30 dimensions per metric
+1. Metrics have timestamps
+1. Can create CloudWatch dashboards of metrics
+1. Can create CloudWatch Custom Metrics (for the RAM for example)
+## CloudWatch Logs
+1. Log groups: arbitrary name, usually representing an application
+1. Log stream: instances within application / log files / containers
+1. Can define log expiration policies (never expire, I day to 10 years ... )
+1. CloudWatch Logs can send logs to:
+1. Amazon S3 (exports)
+1. Kinesis Data Streams
+1. Kinesis Data Firehose
+1. AWS Lambda
+1. OpenSearch
+1. Logs are encrypted by default
+1. Can setup KMS-based encryption with your own keys
+- Using CW logs insights for dashboard and query
+- CloudWatch Logs can be export to S3 or else
+- CloudWatch Logs for EC2 can be deployed on on-premise by installing agents
+- that agent is CloudWatch Unified Agent
+## CloudWatch Alarm
+1. Alarms are used to trigger notifications for any metric
+1. Various options (sampling, %, max, min, etc ... )
+1. Alarm States:
+1. OK
+1. INSUFFICIENT_DATA
+1. ALARM
+1. Period:
+1. Length of time in seconds to evaluate the metric
+1. High resolution custom metrics: 10 sec, 30 sec or multiples of 60 sec
+- CW alarm is on a single metric
+- using **Composite Alarms** for multi-status alarms
+## Event Bridge
+![alt text](image-121.png)
+- it collect and managed all the events in your AWS resources 
+![alt text](image-122.png)
+- Event Bridge is the default Event Bus
+- but there are Partner Event Bus and Custom Event Bus
+- Event Bridge can archieve and replay events
+![alt text](image-123.png)
+## CloudWatch Container Insights
+1. Collect aggregate summarize metrics and log in containers
+- ![alt text](image-124.png)
+## CloudWatch Lambda Insights
+- similar to last one
+## CloudWatch Contributor Insights
+- ![alt text](image-126.png)
+## CloudWatch Application Insights
+- same
+
+## CloudTrail
+1. records all api calls with in your account by everyone
+1. provides governance, compliance and **audit** for your **AWS account**
+1. It is enabled by default
+![alt text](image-127.png)
+![alt text](image-128.png)
+1. **CloudTrail Insights**  is used for detecting unusal activities in your AWS account
+![alt text](image-129.png)
+1. **CloudTrail Event Retention**: before loading your Events into S3, there are 90 days of retention period
+![alt text](image-130.png)
+![alt text](image-131.png)
+## AWS Config
+1. Helps you to auditing and recording **compliance** of your AWS resources
+![alt text](image-132.png) 
+1. **Config Rules**:
+    - either use the AWS managed rules 
+    - or custom your rule (must using a lambda)
+  ![alt text](image-133.png)
+1. Remediation
+  ![alt text](image-134.png)
+1. Nofitications:
+  ![alt text](image-135.png)
+## CloudWatch vs CloudTrail vs Config
+![alt text](image-136.png)
+example for a ELB:
+![alt text](image-137.png)
