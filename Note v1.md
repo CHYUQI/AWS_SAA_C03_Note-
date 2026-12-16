@@ -1446,3 +1446,44 @@ RDS, ElastiCache, Redshift, WorkSpaces, NATGW,Transit Gateway ...
 
 ## Protection of VPC
 - **Network Firewall**: protect your VPC outside it @ L3 TO L7
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 22: DR and Migration
+1. What kind of disaster recovery?
+1. On-premise => On-premise: traditional DR, and very expensive
+1. On-premise => AWS Cloud: hybrid recovery
+1. AWS Cloud Region A => AWS Cloud Region B
+1. Need to define two terms:
+1. RPO: Recovery Point Objective
+1. RTO: Recovery Time Objective
+
+![alt text](image-203.png)
+- Strategies to DR
+  - Backup and Recovery
+  - Pilot Light: a small version of app always running in cloud 
+  - Warm Standby
+  - Multi-Site
+  - All Multi Region
+  - ![alt text](image-204.png)
+
+## DMS Database Migration Service
+![alt text](image-205.png)
+- using SCT(Schema Convertion tool) to convert OLTP to SQL and OLAP to Redshift
+
+![alt text](image-206.png)
+
+## AWS Backup
+- a center place for backup everything
+![alt text](image-207.png)
+
+## AWS application Discovery Service and migration service
+- ![alt text](image-208.png)
+- ![alt text](image-209.png)
