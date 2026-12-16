@@ -1278,3 +1278,171 @@ compliance) across all and future accounts in your Organization
 
 ## WAF vs Firewall Manager vs Shield 
 ![alt text](image-172.png)
+
+## GuradDuty
+- ![alt text](image-173.png)
+
+## Amazon Inspector
+- auto security assessment for EC2 instances, ECR images, lambda, 
+- CVE search and network reachability
+
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 21: VPC
+![alt text](image-174.png)
+## VPC
+1. VPC is scoped by regions
+1. CIDR of your subnet should not overlap
+1. technically, VPC is a IP pools
+
+## Subnet
+1. subnet is used for clarify boundaries of networks and instances
+
+## IGW
+- allow resources in access the Internet
+- IGW cannot access Internet on their own, you should edit **route table**
+- **ONE VPC one IGW**
+- to have access to the internet, your route table should associate the public subnet **AND** edit the route 
+
+## Bastion Hosts
+- a way to SSH to private EC2 instances
+- bastion hosts must be in public subnet 
+![alt text](image-175.png)
+- basically is using your bastion host to SSH into your private instances
+
+## NAT(Network Address Translation)
+- **NAT Instance**
+![alt text](image-176.png)
+- **NAT Gateway**
+    - no more instance but AWS managed NAT
+    - AWS-managed NAT, higher bandwidth, high availability, no administration
+  - Pay per hour for usage and bandwidth
+  - NATGW is created in a specific Availability Zone, uses an Elastic IP
+  - Can't be used by EC2 instance in the same subnet (only from other
+subnets)
+  - Requires an IGW (Private Subnet => NATGW => IGW)
+  - 5 Gbps of bandwidth with automatic scaling up to 100 Gbps
+  - No Security Groups to manage / required
+![alt text](image-177.png)
+
+## Security Groups and NACL
+- Security is stateful and NACL is not 
+- that means whatever can go inbound from **Security Groups** can go out, **NACL** is not
+![alt text](image-178.png)
+- breifly, NACL defines inbound and outbound seperately, and Security Groups did that at once. Fuerther more, NACL is "outside" your subnet and Security Groups are in your subnets
+- one NACL per subnet and new subnets are assigned by default NACL
+- one subnet can only have one NACL, but one NACL can be associate with multiple subnets
+- NACL rules have priority, simaller the number is, more priority that rule has
+- **NACL is great for blocking specific IP at the subnet level**
+![alt text](image-179.png)
+
+## Ephemeral Ports
+- ephemeral ports are on the clients for establishing a connection to the fixed port on the server
+![alt text](image-180.png)
+- because NACL must define ports on rules, your destination client ephemeral ports should be a range like this:
+![alt text](image-181.png)
+
+## SG vs NACL
+![alt text](image-182.png)
+
+## VPC Peering
+- connect to VPC together like they are in the same network
+1. Privately connect two VPCs using AWS'
+network
+1. Make them behave as if they were in the
+same network
+1. Must not have overlapping CIDRs
+1. **VPC Peering connection is NOT transitive**
+(must be established for each VPC that
+need to communicate with one another)
+1. also you need to update route tables in each VPC subnet to ensure the instances can communicate with each other
+
+- VPC peering can be cross regions and accounts
+- once you peered your VPCS, maintain them like one VPC
+
+## VPC endpoint
+- you want to connect your private instances to the public resources but you dont want do it publically, using a VPC endpoints to access AWS resources 
+![alt text](image-183.png)
+- types of endpoints
+- ![alt text](image-184.png)
+- always prefer Gateway Endpoint and Interface Gateway only for on-premise resources, different VPC or different region
+
+## VPC Flow logs
+1. Capture information about IP traffic going into your interfaces:
+1. VPC Flow Logs
+1. Subnet Flow Logs
+1. Elastic Network Interface (ENI) Flow Logs
+1. Helps to monitor & troubleshoot connectivity issues
+1. Flow logs data can go to S3, CloudWatch Logs, and Kinesis Data Firehose
+1. Captures network information from AWS managed interfaces too: ELB,
+RDS, ElastiCache, Redshift, WorkSpaces, NATGW,Transit Gateway ...
+![alt text](image-185.png)
+
+## AWS S2S VPN
+- used for VPC and your own data center connection
+- you need a **VGW** vitrual private gateway one your VPC and a **CGW** customer gateway on your data center. After all this , you should enable route propagation
+![alt text](image-186.png)
+![alt text](image-187.png)
+
+## Direct Connect (DX)
+- provide a dedicated private connection from a remote network to your VPC
+- different from VPN but still need a VGW
+- able to access AWS resources in one connection
+- is not public connection
+![alt text](image-188.png)
+
+- **If you want to connect to multiple VPC**: use **DX Gateway**
+![alt text](image-189.png)
+ 
+**Warning, DX usally takes more than a MONTH to establish**
+![alt text](image-190.png)
+![alt text](image-191.png)
+![alt text](image-192.png)
+
+- DX IS expensivee, using S2S VPN as a backup
+
+## Transit Gateway
+- network topology can be DIFFICULT TO HANDLE
+- Transit Gateway simplify this
+- only way to support multi-cast 
+![alt text](image-193.png)
+![alt text](image-194.png)
+![alt text](image-195.png)
+
+## Traffic Mirroring
+- mirroring traffic from A TO B optional with filters for troubleshooting
+
+## IPV6
+![alt text](image-196.png)
+
+## VPC session summary
+![alt text](image-197.png)
+![alt text](image-198.png)
+![alt text](image-199.png)
+
+## VPC COST
+- free traffic in
+- free traffic within AZ
+- charged across AZs and regions
+- public is expensiver than private
+- ![alt text](image-200.png)
+- to minimize cost:
+  - less Egress Traffic
+  - more Ingress Traffic
+  - choose DX location that are co-locted in the same AWS region 
+- S3 cost
+ - ![alt text](image-201.png)
+
+- gateway cost
+  - ![alt text](image-202.png)
+
+## Protection of VPC
+- **Network Firewall**: protect your VPC outside it @ L3 TO L7
