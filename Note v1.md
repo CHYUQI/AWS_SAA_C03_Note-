@@ -1487,3 +1487,52 @@ RDS, ElastiCache, Redshift, WorkSpaces, NATGW,Transit Gateway ...
 ## AWS application Discovery Service and migration service
 - ![alt text](image-208.png)
 - ![alt text](image-209.png)
+
+---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 23: Strategies 
+## Event Processing
+![alt text](image-210.png)
+![alt text](image-211.png)
+## Caching
+![alt text](image-212.png)
+
+## HPC
+- Data Management and Transfer
+  - DX for incredible network spped
+  - snowfamily for physical data transaction
+  - DataSync for large data copy
+- Compute and networking
+  - EC2 CPU/GPU OPT
+  - placement groups: cluster for good network performance
+  - EC2 inhanced networking (SR-IOV)
+    - higher bandwidth, PPS, low latency
+    - Elastic Network Adapter ENA
+    - intel 82599
+  - EFA (Elastic Fiber Adapter) improved ENA for Linux only
+  - this bad boy will bypass the kernal to get best HPC networks
+- Storage
+  - EBS (although it is attached by networks, EBS is a instance storage because of method to access and the interface is not via networks)
+  - INSTANCE STORE
+  - S3
+  - EFS
+  - FSx 
+- Automation and Orchestration
+  - AWS batch
+  - ParallelCluster
+
+## HA
+- Remember, HA is NOT DR
+- **HA** considers availbility within the same Region arcoss AZs for minor issues backup
+- **DR** is designed for extrem condition when the whole region is down and rebuilding or transfer services into another region
+- First way to do HA, is make a standby instances or ASG. If the main server accurr some errors, cloudwatch alarm will trigger a lambda function to start that standby and even attached the original elastic ip to the standby one.
+- similar with ASG
+- ASG + EBS
+  - use a lifecycle hook when main ASG is down to build a snapshot of EBS to S3. Afterwards create a new EBS volume with that snapshot
