@@ -56,7 +56,7 @@
 1. Acess Keys has ID and secret.
 1. AWS provieds security tools such as IAM Credentials Report (account-level) and IAM Acess Advisor (users-level).
 
-![summery of chapter 1](image.png)
+![summery of chapter 1](assets/image.webp)
 ---
 <br>
 <br>
@@ -143,7 +143,7 @@ Here is a example of Instance name:
 13. Security groups only contains **`allow`**. It is composed of **inbound** and **outbound**.
 1. **Security groups rules can reference by ip or by other security groups**, we will talk about it later.
 1. WTF is **Security Groups can reference by security groups?** If instances are in some SG, when you reference that Security group into your new Security Groups, it will allow traffic from that security groups.
-![alt text](image-1.png)
+![alt text](assets/image-1.webp)
 1. Security Groups are basically a "firewall" for EC2 instances.
 1. Something about Security Groups:
 - It is n to n between EC2 instance and Security Groups 
@@ -193,8 +193,8 @@ Here is a example of Instance name:
 - Capacity reservation: No time commitment or billing discount, just make sure you always have access to On-Demand Instance. For example, Black Fridays or double 11. **Different from Reserved**, it is more like a **Insurance for abundant of EC2 instance**.
 
   In lots of cases, it is recommended to use it with Regional Reserved Instance and Saving Plans to benifit from biling discounts.
-  ![what suit for me](image-3.png)
-  ![Dedicated Instances versus Dedicated Host](image-2.png)
+  ![what suit for me](assets/image-3.webp)
+  ![Dedicated Instances versus Dedicated Host](assets/image-2.webp)
 
 22. ipv4 are now charged for 0.005$/hour, but new account has 750hours/month of free tier. **Only EC2 instances can retrive free IPV4 usage.**
 1. But if you use ELB, in that case every Public IPv4 is required for every AZ, there is no free tier, keep that in mind.
@@ -243,7 +243,7 @@ Here is a example of Instance name:
 - a mac address
 2. **ENI are bound to specific `AZ`!**
 1. **Secondary** ENI can be removed and atteched to other instances within an AZ, for failover.
-![alt text](image-4.png) 
+![alt text](assets/image-4.webp) 
 - if a instance fail, you can move that eni to a new instancs for failover
 
 4. EC2 Hibernate is to put RAM into EBS, when you start again, it put that stuff in to the ram.
@@ -280,8 +280,8 @@ Here is a example of Instance name:
 1. EFS use NFSv4.1 protocol
 1. **USE Security Groups attached to EFS to controll access** EFS is serverless, the reason why they are expensive because they copy across multiple AZs.
 1. EFS only compatible with LINUX based AMI
-![summary of EBS](image-5.png)
-![summary of EFS](image-6.png)
+![summary of EBS](assets/image-5.webp)
+![summary of EFS](assets/image-6.webp)
 ---
 <br>
 <br>
@@ -300,21 +300,21 @@ Here is a example of Instance name:
 - CLB: classic, HTTP/S TCP SSL (L7)
 - ALB: application, HTTP/S WEBSOCKET (L7)
   - ALB is great for micro services and container based app, it routing based on URL
-  ![alt text](image-7.png)
-  ![alt text](image-8.png)
+  ![alt text](assets/image-7.webp)
+  ![alt text](assets/image-8.webp)
 - NLB: network, TCP TLS UDP (L4)
   - NLB can balance ALB
-  ![alt text](image-9.png)
-  ![alt text](image-10.png)
+  ![alt text](assets/image-9.webp)
+  ![alt text](assets/image-10.webp)
 - GWLB: gateway, IP Protocol (L3)
   - it can LB 3rd party services
-  ![alt text](image-11.png) 
+  ![alt text](assets/image-11.webp) 
 4. `Session Affiniy` or Sticky Sessions is mean that the same client always get service from the same server or instance. Except GWLB, rest of ELB are availble.
 1. CLB, ALB use cookies to do that.
 1. Application based cookies: **custom cookies** and **Application cookies**
 1. Duration based cookies: generate by loadbalance
 1. **`Cross Zone Load Balancing`** CLB ALB would not charge for CZLB, but NLB GWLB does
-![alt text](image-12.png)
+![alt text](assets/image-12.webp)
 
 1. **`SSL`**: allow your client and load balancer to be encrypted in transit (in flight encrytion)
 1. **`TLS`**: newer veriosn of SSL, stands for *Transport layer Security*
@@ -323,13 +323,13 @@ Here is a example of Instance name:
 1. **`SNI`** server name indication
 - SNI solves the problem of loading multiple SSL certification onto one web server to serve multiple websit
 - SNi ONLY Works for ALB and NLB and CloudFront
-- ![alt text](image-13.png)
+- ![alt text](assets/image-13.webp)
 
 1. Conection Drainning is basically a Health cheack, it let unhealthy instance finishs in-flight jobs or request before de-registering 
 
 ## Auto Scaling Groups for Scalability
 1. ASG is pretty much the same as you have learned before.
-- ![alt text](image-14.png)
+- ![alt text](assets/image-14.webp)
 2. policies of ASG: 
 - Dynamic
 - Schedule
@@ -382,17 +382,17 @@ Here is a example of Instance name:
 1. Aurora **Advanced feature**:
 - Auto Scaling
 
-- ![alt text](image-15.png)
+- ![alt text](assets/image-15.webp)
 
 - Custom Endpoints : define a subset of Aurora instances as a custom endpoint
 
-- ![alt text](image-17.png)
+- ![alt text](assets/image-17.webp)
 
 - Aurora Serverless: no worry of instances spec or scaling, just simp
 - Global Aurora: One primary region for WR, up to 5 secondary regions for read only, up to 16 instances per secondary region. **Typical cross-region replication takes less than 1 sec**
 
 - Aurora Machine learning:
- ![alt text](image-18.png)
+ ![alt text](assets/image-18.webp)
 
 13. **RDS Backup**: 
 - Automated backups: daliy and the transcation logs are backed-up by RDS every 5 mins. These backups can be retained up to 35 days
@@ -405,20 +405,20 @@ Here is a example of Instance name:
 15. **Aurora Database Clonning**: using copy-on-write for faster than snapshot and create a new DB. Copy-on-write protocol is an incremental storage method using the same current RDS volume than adding extra volume
 
 1. RDS and Aurora Security:
-![alt text](image-19.png)
+![alt text](assets/image-19.webp)
 
 1. You can use `RDS proxy` to handle many connections a the same time to reduce RDS stress and increse performance while minimizing open connection
 - serverless, HA
 - **RDS proxy only works on private subnet** and enforce IAM Authentication for DB
 - serverless service need this stuff like `lambda functions`
-![alt text](image-20.png)
+![alt text](assets/image-20.webp)
 
 18. Elastic Cache: Cache your RDS, your app logs or user session 
 - Redis or Memcached
-- ![alt text](image-21.png)
+- ![alt text](assets/image-21.webp)
 
 19. Typical Redis use case: gaming real time leaderboard
-- ![alt text](image-22.png)
+- ![alt text](assets/image-22.webp)
 
 ---
 <br>
@@ -430,7 +430,7 @@ Here is a example of Instance name:
 <br>
 
 # Chapter 6: DNS and Router
-1. DNS domain: ![alt text](image-23.png)
+1. DNS domain: ![alt text](assets/image-23.webp)
 1. Router 53 is a HA, scalable, fully  managed and Authoritative DNS and Domain Registrar, also provide health check of your resources.
 1. only services provide 100% SLA (HOW??!)
 1. `Records`: How you want to route your trafiic for a domain
@@ -485,12 +485,12 @@ Here is a example of Instance name:
 1. Stateless Websit
 1. **`Elastic Beanstalk`**: deploy same architecture reusing the components you used before. You developer just write codes. **Beansatlk** itself is free.
 1. Conponents of Elastic Beanstalk:
-- ![alt text](image-24.png)
-- ![alt text](image-25.png)
+- ![alt text](assets/image-24.webp)
+- ![alt text](assets/image-25.webp)
 4. Worker tier of elastic beanstalk has no access to the instances, you just read the messages from SQS queue
 1. Web tier of elastic beanstalk just like a tradition architecture which you can access your instances
-- ![alt text](image-26.png)
-- ![alt text](image-27.png)
+- ![alt text](assets/image-26.webp)
+- ![alt text](assets/image-27.webp)
 
 ## This chapter just told you using ELB within your VPC then using ROUTER53 to route the traffic to your application. If stateful applications, just using RDS or Aurora, or even Elastic cache. Multi AZ is important for HA.
 
@@ -514,9 +514,9 @@ Here is a example of Instance name:
 1. **S3 Security**:
 - User-based: IAM POLICIES
 - Resource-Based: Bucket-policies, Obejct ACL, Buket ACL
-- ![alt text](image-28.png)
+- ![alt text](assets/image-28.webp)
 9. Bucket Policies:
-  ![alt text](image-29.png)
+  ![alt text](assets/image-29.webp)
 
 1. **S3 can host a static websit and have them accessible to the internet**
 1. Versioning prevents unintented deletion.
@@ -535,27 +535,27 @@ Here is a example of Instance name:
 - Glacier Flexible Retrieval
 - Glacier Deep Archieve
 - Intelligent Tiering
-- ![alt text](image-30.png)
-- ![alt text](image-31.png)
-- ![alt text](image-32.png) 
+- ![alt text](assets/image-30.webp)
+- ![alt text](assets/image-31.webp)
+- ![alt text](assets/image-32.webp) 
 - S3 Express One Zone: single AZ but high performance
-- ![alt text](image-33.png)
+- ![alt text](assets/image-33.webp)
 
 14. **S3 Lifecycle Rules**: Transaction or Expiration
-  ![alt text](image-34.png)
+  ![alt text](assets/image-34.webp)
 1. S3 payments consist of bucket owner and requester: Usally the owner pays for the bucket and networking, but sometime requester need to pay the networks fee
 1. **Event Notifications**: when S3 storage do sth, it will send notifications to your SNS, SQS or lambda
 1. it is kind of like DB TRIGGER
-  ![alt text](image-35.png)
+  ![alt text](assets/image-35.webp)
 1. all the events of S3 eventually goes to `Event Bridge`, where you can set rules to send the events to 18 different AWS services
 1. To increse S3 performance:
 - for upload: partition and pararell 
 - for download: byte-range fetch or pararell, and edge locations
 
 20. Bathc Operations in S3:
-  ![alt text](image-36.png)
+  ![alt text](assets/image-36.webp)
 1. **S3 storage lens**: Aggragate datas for many uses:
-![alt text](image-37.png)
+![alt text](assets/image-37.webp)
 1. Metrics of Lens:
 - Summary Metric: for gernal insight about your S3 storage to identiy bucket usage and prefix usage
 - Cost Optimization Metrics: Provide insights to manage your budget
@@ -566,30 +566,30 @@ Here is a example of Instance name:
 - Activity
 - Detailed Status Code
 23. Object Encryption:
-  ![alt text](image-38.png)
+  ![alt text](assets/image-38.webp)
 1. S3 Encryption SSE-S3: AWS has the AES256 KEY FOR you, it is default. You should access the S3 with correct header
 1. S3 Encryption SSE-KMS: you have the key and managed by AWS KMS, using CloudTrail Audit
 1. SSE is all server-side encrypted
-  ![alt text](image-39.png)
+  ![alt text](assets/image-39.webp)
 1. using sse-kms may lead to lower throughput performance.
 1. SSE-C: the key is managed by 3rd party, HTTPS is required
-1. Client-Side encryption: ![alt text](image-40.png)
+1. Client-Side encryption: ![alt text](assets/image-40.webp)
 1. Encryption in flight: SSL TLS
-1. Force Encryption in Transit: ![alt text](image-41.png)
+1. Force Encryption in Transit: ![alt text](assets/image-41.webp)
 1. **`CORS`**: Cross-Origin Resource Sharing, it is a browser rules
 1. **Origin** = scheme(protocol)+host(domain)+port
 - you are visiting A server, the script from A ask for the resource from B server. 
 At this point, your browser need to send a **Preflight Request** with OPTIONS/,
 the B server can do **Preflight Request** only when CORS is allowed and ACAO is in the list
-![alt text](image-42.png)![alt text](image-43.png)
+![alt text](assets/image-42.webp)![alt text](assets/image-43.webp)
 34. MFA Delete is a Feature for S3.
 1. S3 Access Logs: the logs would be logged into another same region S3 bucket
 1. Presigned-URL is for temporary access to the private S3 which has expiration for the user not the owner.
 1. Glacier Vault lock: Object can't be deleted
-1. Objectlock: when versioning is enabled, can set the version that can't be deleted![alt text](image-44.png)
-1. S3 Access Point: ![alt text](image-45.png)
-  ![alt text](image-46.png)
-1. S3 lambda Access Point: ![alt text](image-47.png)
+1. Objectlock: when versioning is enabled, can set the version that can't be deleted![alt text](assets/image-44.webp)
+1. S3 Access Point: ![alt text](assets/image-45.webp)
+  ![alt text](assets/image-46.webp)
+1. S3 lambda Access Point: ![alt text](assets/image-47.webp)
 
 ---
 <br>
@@ -605,18 +605,18 @@ the B server can do **Preflight Request** only when CORS is allowed and ACAO is 
 1. CloudFront at a high level:
 - CloudFront Edge Location
 - Client get the cache from the Edge Location before request the Origin
-- ![alt text](image-48.png)
+- ![alt text](assets/image-48.webp)
 3. CloudFront vs S3 Cross Region Replication:
 - CloudFront CDN is basically a Edge network, and it caches files, great for static content **every where**
 - S3 Cross Region Replication has no caching and must be set up ahead **READ ONLY** but great for dynamic content **within a few the region**
 4. If you want to use ALB or EC2 instances as origin, **Using VPC origins** for everything in private.
-5. CloudFront cost various for the data per edge location based on the geographic location![alt text](image-49.png)
+5. CloudFront cost various for the data per edge location based on the geographic location![alt text](assets/image-49.webp)
 1. Cache Invaildation: CloudFront doesn't know about the content has been updated,
  so the client still gets the old cache untill TTL timeout, **but you can force refreshing all or partial using Cache Invalidation**
- ![alt text](image-50.png)
+ ![alt text](assets/image-50.webp)
 1. Unicast ip: one server holds one ip
 1. Anycast ip: multiple server hold same ip, and the clients route to the nearest one 
-1. Global Accelerator: minimize latency![alt text](image-51.png)
+1. Global Accelerator: minimize latency![alt text](assets/image-51.webp)
 1. In Global Accelerator, **2 Anycast IPs** are set for your application, they send traffic to edge locations, 
 the edge locations send traffic to your application
 1. GA is works with Elastic Ip, EC2 instances, ALB, NLB, public or private
@@ -624,7 +624,7 @@ the edge locations send traffic to your application
 - health checks: failover fast and great for DR
 - security: only 2 external IP need to  be whitelisted and DDoS protected from AWS shield
 12. GA vs CF: HTTP/S and cache everything else->CF; TCP/UDP and fixed IP->GA 
-![alt text](image-52.png)
+![alt text](assets/image-52.webp)
 
 | Use Case / Exam Requirement | Preferred Service | Key Reason |
 | :--- | :--- | :--- |
@@ -647,43 +647,43 @@ the edge locations send traffic to your application
 # Chapter 10: AWS data storages services
 1. **Snowball** is a highly secure, portable device to collect and process the data at the edge just like rolling a snowball, then mirgrate the data into AWS, up to petabytes of data.
 1. Snowball Edge storage/computing optimized: literally.
-![alt text](image-53.png)
-![alt text](image-54.png)
-![alt text](image-55.png)
+![alt text](assets/image-53.webp)
+![alt text](assets/image-54.webp)
+![alt text](assets/image-55.webp)
 1. Snowball to Glacier: **Snowball** cannot import to Glacier directly, impport your data to S3 then run the lifecycle policies to make it become Glacier
 1. **FSx**: launch 3rd party file system on AWS in one AZ only
 - FSx for Windows: supports SMB and Windows NTFS, DFS, **CAN BE MOUNTED ON LINUX EC2**
- ![alt text](image-56.png)
+ ![alt text](assets/image-56.webp)
 - FSx for Lustre: FOR HPC and machine learning
-![alt text](image-57.png) 
+![alt text](assets/image-57.webp) 
 - FSx for NetApp ONTP: highest compatiblity
-![alt text](image-59.png)
+![alt text](assets/image-59.webp)
 - FSx for open ZFS: only for ZFS
-![alt text](image-60.png)
+![alt text](assets/image-60.webp)
 3. Scratch FSx: high burst temporary sigle zone copy
 1. Persistent FSx: Long-term replicated in same AZ
-![alt text](image-58.png)
+![alt text](assets/image-58.webp)
 
-![alt text](image-61.png)
+![alt text](assets/image-61.webp)
 
 1. **Storage gateway**: bridge between on-premise data and cloud 
 for DR, backup&restore, tiered storage, on-premise cache and low latency files access
 1. tpyes of Storage Gateway:
 - S3 file gateway
-![alt text](image-62.png)
+![alt text](assets/image-62.webp)
 - Volume Gateway (BLOCK): usally for backup
-![alt text](image-63.png)
+![alt text](assets/image-63.webp)
 - Tape Gateway: similar to volume gateway
 5. Storage Gateway **Must** be installed on your on-premise server
-![alt text](image-64.png)
+![alt text](assets/image-64.webp)
 
 1. **AWS transfer family**: a service for transfer files to S3 or EFS using FTP **not API** (WHY?)
 1. **Data Sync**: Sync whatever data you want to from om-premise/other cloud to AWS or AWS TO AWS
-![alt text](image-66.png)
+![alt text](assets/image-66.webp)
 1. if there is no networks for DataSync, using a Snowcone(preinstalled agent of DataSync) device to do syncronised data transfer
 
 ## storage comparison:
-![alt text](image-67.png)
+![alt text](assets/image-67.webp)
 
 ---
 <br>
@@ -696,7 +696,7 @@ for DR, backup&restore, tiered storage, on-premise cache and low latency files a
 
 # Chapter 11: Messaging
 1. **SQS Queue** (Producer & Consumer)
-![alt text](image-68.png)
+![alt text](assets/image-68.webp)
 1. SQS is used to decouple applications
 1. Attribute:
 - unlimited throughput, unlimited number of messages in the queue
@@ -707,32 +707,32 @@ for DR, backup&restore, tiered storage, on-premise cache and low latency files a
 1. can have no order msg
 1. **Producing Messages**: producer do that using SDK, the message will be in the queue untill consumer deleted it
 1. **Consuming Messages** : Consumer polls messages and processed it
-![alt text](image-69.png)
-it usally works with ASG![alt text](image-70.png)
+![alt text](assets/image-69.webp)
+it usally works with ASG![alt text](assets/image-70.webp)
 1. long polling: SQS consumer create a long request instead of request for multiple times
 1. FIFO SQS: seqeuncial send with limit throughput to remove duplicate
 1. If you want to use ASG with SQS, you need a CloudWatch metric and CloudWarch Alarm
 11. **sometimes too much inserts may cause data lost**: using SQS as a cache for DB
-![alt text](image-71.png)
+![alt text](assets/image-71.webp)
 1. SQS commence to decouple front and backend
 1. **SNS Topuc** (Publisher & Subscriber) like
-![alt text](image-72.png)
-![alt text](image-73.png)
+![alt text](assets/image-72.webp)
+![alt text](assets/image-73.webp)
 1. **SNS + SQS fan out**: push one in SNS, receive in all SQS queues that are subscribers
 1. Message Filtering: JSON policies for filering msg sent to subscribers 
-![alt text](image-74.png)
+![alt text](assets/image-74.webp)
 1. **Kinesis Data Streams**: Collect and store streaming data in **real-time**
-![alt text](image-75.png)
+![alt text](assets/image-75.webp)
 up to 365 day retention, data cant be deleted from Kinese until expires
-![alt text](image-76.png)
+![alt text](assets/image-76.webp)
 1. **Data Firehose** collect datas and cache them, clean or process them before batch write to detination
-![alt text](image-77.png)
-![alt text](image-78.png)
+![alt text](assets/image-77.webp)
+![alt text](assets/image-78.webp)
 ## SQS vs SNS vs Kinesis
-![alt text](image-79.png)
+![alt text](assets/image-79.webp)
 18. SQS SNS use proprietary protocols to messaging, what if you want to use other protocols?
 1. **Amazon MQ** comes to help, using open protocols, you need to consider HA 
-![alt text](image-80.png)
+![alt text](assets/image-80.webp)
 
 ---
 <br>
@@ -747,12 +747,12 @@ up to 365 day retention, data cant be deleted from Kinese until expires
 1. Amazon **ECS** stands for elastic container service:
 - ECS-EC2 launch type: you must provision and maintain instances in the ECS cluster 
 - ECS-Fargate type: serverless
-![alt text](image-81.png)
+![alt text](assets/image-81.webp)
 2. ECS has loader balanceer integrated: ALB supported, NLB recommanded only when high throughput and HP use cases or Pravate link paired
 1. ECS tasks uses EFS, FArget+EFS = serverless
 1. ECS service auto scalling is different from ASG, this shit auto scalling the count of tasks, using application scalling.
 1. if you want to scalling your cluster, using ASG or ECS cluster capacity provider, ECS CCP first.
-1. ![alt text](image-82.png) **example of severless processing images** using Event Bridge to trigger ECS task
+1. ![alt text](assets/image-82.webp) **example of severless processing images** using Event Bridge to trigger ECS task
 1.  Event Brigde is also used to cron or delay trigger ECS task
 1. ECS CCP can be used for SQS when SQS has more msg, ECS CCP will automatically scale up
 1. ECS task fail trigger EventBridge, then using SNS too send email to user
@@ -772,10 +772,10 @@ up to 365 day retention, data cant be deleted from Kinese until expires
 
 # Chapter 13: serverless
 1. serverless means you don't need to manage the server or instances to build or deploy something
-![alt text](image-83.png)
-1. **Lambda** simple, just write code and simp ![alt text](image-84.png) cheap also
+![alt text](assets/image-83.webp)
+1. **Lambda** simple, just write code and simp ![alt text](assets/image-84.webp) cheap also
 1. basically Lambda is a PaaS
-1. some Lambda intigrations: ![alt text](image-85.png)
+1. some Lambda intigrations: ![alt text](assets/image-85.webp)
 1. Lambda limits **per region**
   \
   Execution:  
@@ -796,40 +796,40 @@ up to 365 day retention, data cant be deleted from Kinese until expires
 1. **Provision Concurrency** used to deal with cold start
 1. **SnapStart**: pre init your functions, make it a snapshot for later
 1. ClondFront+Lambda@Edge :
-![alt text](image-86.png)
-1. **CloudFront Functions**: ![alt text](image-87.png)
-1. **Lambda@Edge**: ![alt text](image-88.png)
-![alt text](image-89.png)
+![alt text](assets/image-86.webp)
+1. **CloudFront Functions**: ![alt text](assets/image-87.webp)
+1. **Lambda@Edge**: ![alt text](assets/image-88.webp)
+![alt text](assets/image-89.webp)
 1. lambda is launched default outside your VPC
-1. Lambda in VPC: define a VPC ID, subnet and SG, then lambda will creata a ENI for lambda in your subnet![alt text](image-90.png)
+1. Lambda in VPC: define a VPC ID, subnet and SG, then lambda will creata a ENI for lambda in your subnet![alt text](assets/image-90.webp)
 1. Lambda with RDS Proxy: to avoid too much connection, improve availability and security. This service need your Lambda deployed in your VPC because RDS Proxy is never public
 1. Invoke lambda functions from within your DB:
-![alt text](image-91.png)
+![alt text](assets/image-91.webp)
 1. It is different from RDS Event Notification, more freedom and RDS Event Notification will not have any imformation about DATA, literally "event notification"
 1. **DynamoDB**: fully managed, HA, with replications across multiple AZs, **NO SQL**
-![alt text](image-92.png)
+![alt text](assets/image-92.webp)
 1. DynamoDB is made of table, PK, infinity items, attributes for items(can be null or added over time)
 1. max item size is 400KB
 1. DynamoDB is great for rapidly evolve  schemes (fast as hell)
 1. R/W capacity mode:
-![alt text](image-93.png)
+![alt text](assets/image-93.webp)
 1. DynamoDB Accelerator (DAX): cache for DynamoDB
-![alt text](image-94.png)
+![alt text](assets/image-94.webp)
 1. DynamoDB Streams: when app do something on DynamoDB, it will send something, but different from kinesis
-![alt text](image-95.png)
+![alt text](assets/image-95.webp)
 1. DynamoDB Gobal Table: cross Region
 1. DynamoDB ttl: delete the item when TTL attributes expire for eamples like session handling
-1. DynamoDB PITR ![alt text](image-96.png)
-1. DynamoDB and S3: ![alt text](image-97.png)
-1. API Gateway: create RestAPI to proxy request AWS resources ![alt text](image-98.png)![alt text](image-99.png)
+1. DynamoDB PITR ![alt text](assets/image-96.webp)
+1. DynamoDB and S3: ![alt text](assets/image-97.webp)
+1. API Gateway: create RestAPI to proxy request AWS resources ![alt text](assets/image-98.webp)![alt text](assets/image-99.webp)
 1. API Gateway Endpoint Types and Security:
-![alt text](image-100.png)
-![alt text](image-101.png)
+![alt text](assets/image-100.webp)
+![alt text](assets/image-101.webp)
 1. Step Functions: Orchestrate your lambda functions with DAG
 1. Amazon Cognito: give user outside AWS an identity to interact with our app or web
-![alt text](image-102.png)
+![alt text](assets/image-102.webp)
 1. CUP (Cognito User Pools): simple serverless DB for identity
-![alt text](image-103.png)
+![alt text](assets/image-103.webp)
 
 ---
 <br>
@@ -842,7 +842,7 @@ up to 365 day retention, data cant be deleted from Kinese until expires
 
 # Chapter 14: Cases of Serverless
 ## Mobile Applications with cognito
-![alt text](image-104.png)
+![alt text](assets/image-104.webp)
 1. Serverless REST API: HTTPS, API Gateway, Lambda, DynamoDB
 1. Using Cognito to generate temporary credentials to access S3 bucket
 with restricted policy. App users can directly access AWS resources this
@@ -855,7 +855,7 @@ way
 <br>
 
 ## Serverless Websit bloger
-![alt text](image-105.png)
+![alt text](assets/image-105.webp)
 AWS Hosted Website Summary
 
 1. We've seen static content being distributed using CloudFront with S3
@@ -868,7 +868,7 @@ AWS Hosted Website Summary
 1. S3 can trigger SQS / SNS / Lambda to notify of events
 
 ## Microservices (Docker)
-![alt text](image-106.png)
+![alt text](assets/image-106.webp)
 Discussions on Micro Services
 
 1. You are free to design each micro-service the way you want
@@ -925,14 +925,14 @@ Discussions on Micro Services
 
 # Chapter 16: Data Analysis
 ## Athena
-![alt text](image-108.png)
+![alt text](assets/image-108.webp)
 1. performance enhancing:
     - Use columnar datd for cost savings(less sacn)
     - compressed data
     - Partition
     - use larger files to minimize overhead
 1. Federated Query: Athena can query anywhere using a Lambda funtion call **Data Source Connector** to run Federated Query
-1. ![alt text](image-109.png)
+1. ![alt text](assets/image-109.webp)
 
 ## Redshift 
 1. Based on Postgre but not for OLTP but **OLAP**
@@ -941,27 +941,27 @@ Discussions on Micro Services
 1. BI tools such as Amazon Quicksight or Tableau integrate with it
 1. vs Athena: faster queries / joins / aggregations thanks to indexes
 1. Redshift cluster: leader node and compute node:
-![alt text](image-110.png)
+![alt text](assets/image-110.webp)
 1. Snapshots and DR:
-![alt text](image-111.png)
+![alt text](assets/image-111.webp)
 1. copying to Rdshift: Data Firehose or S3 copy command or  EC2 instance JDBC driver
 1. Redshift Spectrum : sub agents of compute nodes
 ## OpenSearch
 1. no brainer search without SQL gramma or caring about keys or fields in DB
 1. natively does not support SQL but you can use a pluging
-![alt text](image-112.png)
-![alt text](image-113.png)
-![alt text](image-114.png)
+![alt text](assets/image-112.webp)
+![alt text](assets/image-113.webp)
+![alt text](assets/image-114.webp)
 
 <br>
 
 1. **Elastic MapReduce** or **EMR**: literally, hadoop
 
 1. **QuickSight**: business intelligent dashboard that can integrated pretty much everything
-![alt text](image-115.png)
+![alt text](assets/image-115.webp)
 
 1. **AWS Glue**: glue the data from different sources into various format, serverless for ETL
-![alt text](image-116.png)
+![alt text](assets/image-116.webp)
 
 1. **Lake Formation**: 
     - Data Lake = central place to have all your data for analysis purpose
@@ -969,13 +969,13 @@ Discussions on Micro Services
     - combine structured and unstructured data in the data lake
     - oobe blueprints: S3 RDS....
     - fine-grain Access Control
-  ![alt text](image-117.png)
+  ![alt text](assets/image-117.webp)
 1. Lake Formation is to centralize permission
 
 1. **MSK**: Managed Streaming service For Kafka
-![alt text](image-118.png)
+![alt text](assets/image-118.webp)
 1. difference between kafka and kinesis:;
-![alt text](image-119.png)
+![alt text](assets/image-119.webp)
 ## Big Data Ingestion Pipeline
 1. We want the ingestion pipeline to be fully serverless
 1. We want to collect data in real time
@@ -983,7 +983,7 @@ Discussions on Micro Services
 1. We want to query the transformed data using SQL
 1. The reports created using the queries should be in S3
 1. We want to load that data into a warehouse and create dashboards 
-![alt text](image-120.png)
+![alt text](assets/image-120.webp)
 1. loT Core allows you to harvest data from loT devices
 1. Kinesis is great for real-time data collection
 1. Firehose helps with data delivery to S3 in near real-time (I minute)
@@ -1064,20 +1064,20 @@ Discussions on Micro Services
 - CW alarm is on a single metric
 - using **Composite Alarms** for multi-status alarms
 ## Event Bridge
-![alt text](image-121.png)
+![alt text](assets/image-121.webp)
 - it collect and managed all the events in your AWS resources 
-![alt text](image-122.png)
+![alt text](assets/image-122.webp)
 - Event Bridge is the default Event Bus
 - but there are Partner Event Bus and Custom Event Bus
 - Event Bridge can archieve and replay events
-![alt text](image-123.png)
+![alt text](assets/image-123.webp)
 ## CloudWatch Container Insights
 1. Collect aggregate summarize metrics and log in containers
-- ![alt text](image-124.png)
+- ![alt text](assets/image-124.webp)
 ## CloudWatch Lambda Insights
 - similar to last one
 ## CloudWatch Contributor Insights
-- ![alt text](image-126.png)
+- ![alt text](assets/image-126.webp)
 ## CloudWatch Application Insights
 - same
 
@@ -1085,28 +1085,28 @@ Discussions on Micro Services
 1. records all api calls with in your account by everyone
 1. provides governance, compliance and **audit** for your **AWS account**
 1. It is enabled by default
-![alt text](image-127.png)
-![alt text](image-128.png)
+![alt text](assets/image-127.webp)
+![alt text](assets/image-128.webp)
 1. **CloudTrail Insights**  is used for detecting unusal activities in your AWS account
-![alt text](image-129.png)
+![alt text](assets/image-129.webp)
 1. **CloudTrail Event Retention**: before loading your Events into S3, there are 90 days of retention period
-![alt text](image-130.png)
-![alt text](image-131.png)
+![alt text](assets/image-130.webp)
+![alt text](assets/image-131.webp)
 ## AWS Config
 1. Helps you to auditing and recording **compliance** of your AWS resources
-![alt text](image-132.png) 
+![alt text](assets/image-132.webp) 
 1. **Config Rules**:
     - either use the AWS managed rules 
     - or custom your rule (must using a lambda)
-  ![alt text](image-133.png)
+  ![alt text](assets/image-133.webp)
 1. Remediation
-  ![alt text](image-134.png)
+  ![alt text](assets/image-134.webp)
 1. Nofitications:
-  ![alt text](image-135.png)
+  ![alt text](assets/image-135.webp)
 ## CloudWatch vs CloudTrail vs Config
-![alt text](image-136.png)
+![alt text](assets/image-136.webp)
 example for a ELB:
-![alt text](image-137.png)
+![alt text](assets/image-137.webp)
 
 ---
 <br>
@@ -1128,23 +1128,23 @@ example for a ELB:
 1. Pricing benefits from aggregated usage (volume discount for EC2, S3 ... )
 1. Shared reserved instances and Savings Plans discounts across accounts
 1. API is available to automate AWS account creation
-![alt text](image-138.png)
+![alt text](assets/image-138.webp)
 1. Organizztional Units : groups of users
-![alt text](image-139.png)
-![alt text](image-140.png)
+![alt text](assets/image-139.webp)
+![alt text](assets/image-140.webp)
 1. Service Control Policies: control your OU access to resources
 1. SCP never viable for ROOT account
-![alt text](image-141.png)
+![alt text](assets/image-141.webp)
 1. Tag Policies: consist the tag across OU
-![alt text](image-142.png)
+![alt text](assets/image-142.webp)
 1. IAM Conditions 
-![alt text](image-143.png)
-![alt text](image-144.png)
-![alt text](image-145.png)
-![alt text](image-146.png)
+![alt text](assets/image-143.webp)
+![alt text](assets/image-144.webp)
+![alt text](assets/image-145.webp)
+![alt text](assets/image-146.webp)
 
 ## IAM Roles vs Resource Based Policies
-![alt text](image-147.png)
+![alt text](assets/image-147.webp)
 · When you assume a role (user, application or service), you give up your
 original permissions and take the permissions assigned to the role
 
@@ -1156,26 +1156,26 @@ Account A and dump it in an S3 bucket in Account B.
 
 . Supported by: Amazon S3 buckets, SNS topics, SQS queues, etc ...
 
-![alt text](image-148.png)
+![alt text](assets/image-148.webp)
 
 1, IAM Permission Policies
-![alt text](image-149.png)
-![alt text](image-150.png)
+![alt text](assets/image-149.webp)
+![alt text](assets/image-150.webp)
 ## IAM POLICY 
-![alt text](image-151.png)
+![alt text](assets/image-151.webp)
 
 ## IAM Idenity Center
 1. one shot for all
-![alt text](image-152.png)
-![alt text](image-153.png)
+![alt text](assets/image-152.webp)
+![alt text](assets/image-153.webp)
 ## AWS Windows AD services
-![alt text](image-154.png)
-![alt text](image-155.png)
+![alt text](assets/image-154.webp)
+![alt text](assets/image-155.webp)
 
 ## AWS Control Tower
 1. **Create compliant and governed mulit-account environment** using **AWS Orgnazations**
 1. Guadrails
-![alt text](image-156.png)
+![alt text](assets/image-156.webp)
 
 ---
 <br>
@@ -1206,13 +1206,13 @@ Account A and dump it in an S3 bucket in Account B.
 - **Key Types of KMS**
   - Symmetric: Single AES256 for both encryption and decryption
   - Asymmetric: Key Pairs, Public key for outsider to encrypt their data
-  ![alt text](image-157.png)
+  ![alt text](assets/image-157.webp)
 - KMS keys are scoped in region
-![alt text](image-158.png)
+![alt text](assets/image-158.webp)
 - **Key Policies**
   - control access to KMS keys similar to S3 bucket policies
   - differet from S3 policies, you cannot control access without policies
-  ![alt text](image-159.png)
+  ![alt text](assets/image-159.webp)
 
 - **Multi-Region Keys**
   - replica identical keys from the main region to others
@@ -1220,10 +1220,10 @@ Account A and dump it in an S3 bucket in Account B.
   - KMS Multi-Region are NOT global (Primary + Replicas)
   - Each Multi-Region key is managed independently
   - exmaples:
-  ![alt text](image-160.png)
+  ![alt text](assets/image-160.webp)
 
 - **S3 Replicate with Encryption**
-  ![alt text](image-161.png)
+  ![alt text](assets/image-161.webp)
 
 ## SSM Parameter Store
 1. Secure storage for configuration and secrets
@@ -1233,7 +1233,7 @@ Account A and dump it in an S3 bucket in Account B.
 1. Security through IAM
 1. Notifications with Amazon EventBridge
 1. Integration with CloudFormation
-![alt text](image-163.png)
+![alt text](assets/image-163.webp)
 
 ## AWS Secrets Manager
 1. different from SSM parameter store, this one can force rotation of secrets every N days 
@@ -1245,20 +1245,20 @@ Account A and dump it in an S3 bucket in Account B.
 ## AWS Certificate Manager (ACM)
 1. provision, manage and deploy TLS certificates for in-flight encryption
 1. cert for HTTPS
-![alt text](image-164.png)
+![alt text](assets/image-164.webp)
 
 - to request a public cert:
-    ![alt text](image-165.png)
+    ![alt text](assets/image-165.webp)
 - if you have your cert from elsewhere, there is no auto renewal for it
- ![alt text](image-167.png)
- ![alt text](image-168.png)
- ![alt text](image-169.png)
+ ![alt text](assets/image-167.webp)
+ ![alt text](assets/image-168.webp)
+ ![alt text](assets/image-169.webp)
 
  ## WAF
  - protect you @ L7
  - can be deployed on ALB, API GATEWAY, CloudFront, Cognito user pool...
- ![alt text](image-170.png)
- ![alt text](image-171.png)
+ ![alt text](assets/image-170.webp)
+ ![alt text](assets/image-171.webp)
 
  ## Shield 
  - free DDoS protection
@@ -1277,10 +1277,10 @@ Account A and dump it in an S3 bucket in Account B.
 compliance) across all and future accounts in your Organization
 
 ## WAF vs Firewall Manager vs Shield 
-![alt text](image-172.png)
+![alt text](assets/image-172.webp)
 
 ## GuradDuty
-- ![alt text](image-173.png)
+- ![alt text](assets/image-173.webp)
 
 ## Amazon Inspector
 - auto security assessment for EC2 instances, ECR images, lambda, 
@@ -1297,7 +1297,7 @@ compliance) across all and future accounts in your Organization
 <br>
 
 # Chapter 21: VPC
-![alt text](image-174.png)
+![alt text](assets/image-174.webp)
 ## VPC
 1. VPC is scoped by regions
 1. CIDR of your subnet should not overlap
@@ -1315,12 +1315,12 @@ compliance) across all and future accounts in your Organization
 ## Bastion Hosts
 - a way to SSH to private EC2 instances
 - bastion hosts must be in public subnet 
-![alt text](image-175.png)
+![alt text](assets/image-175.webp)
 - basically is using your bastion host to SSH into your private instances
 
 ## NAT(Network Address Translation)
 - **NAT Instance**
-![alt text](image-176.png)
+![alt text](assets/image-176.webp)
 - **NAT Gateway**
     - no more instance but AWS managed NAT
     - AWS-managed NAT, higher bandwidth, high availability, no administration
@@ -1331,27 +1331,27 @@ subnets)
   - Requires an IGW (Private Subnet => NATGW => IGW)
   - 5 Gbps of bandwidth with automatic scaling up to 100 Gbps
   - No Security Groups to manage / required
-![alt text](image-177.png)
+![alt text](assets/image-177.webp)
 
 ## Security Groups and NACL
 - Security is stateful and NACL is not 
 - that means whatever can go inbound from **Security Groups** can go out, **NACL** is not
-![alt text](image-178.png)
+![alt text](assets/image-178.webp)
 - breifly, NACL defines inbound and outbound seperately, and Security Groups did that at once. Fuerther more, NACL is "outside" your subnet and Security Groups are in your subnets
 - one NACL per subnet and new subnets are assigned by default NACL
 - one subnet can only have one NACL, but one NACL can be associate with multiple subnets
 - NACL rules have priority, simaller the number is, more priority that rule has
 - **NACL is great for blocking specific IP at the subnet level**
-![alt text](image-179.png)
+![alt text](assets/image-179.webp)
 
 ## Ephemeral Ports
 - ephemeral ports are on the clients for establishing a connection to the fixed port on the server
-![alt text](image-180.png)
+![alt text](assets/image-180.webp)
 - because NACL must define ports on rules, your destination client ephemeral ports should be a range like this:
-![alt text](image-181.png)
+![alt text](assets/image-181.webp)
 
 ## SG vs NACL
-![alt text](image-182.png)
+![alt text](assets/image-182.webp)
 
 ## VPC Peering
 - connect to VPC together like they are in the same network
@@ -1370,9 +1370,9 @@ need to communicate with one another)
 
 ## VPC endpoint
 - you want to connect your private instances to the public resources but you dont want do it publically, using a VPC endpoints to access AWS resources 
-![alt text](image-183.png)
+![alt text](assets/image-183.webp)
 - types of endpoints
-- ![alt text](image-184.png)
+- ![alt text](assets/image-184.webp)
 - always prefer Gateway Endpoint and Interface Gateway only for on-premise resources, different VPC or different region
 
 ## VPC Flow logs
@@ -1384,28 +1384,28 @@ need to communicate with one another)
 1. Flow logs data can go to S3, CloudWatch Logs, and Kinesis Data Firehose
 1. Captures network information from AWS managed interfaces too: ELB,
 RDS, ElastiCache, Redshift, WorkSpaces, NATGW,Transit Gateway ...
-![alt text](image-185.png)
+![alt text](assets/image-185.webp)
 
 ## AWS S2S VPN
 - used for VPC and your own data center connection
 - you need a **VGW** vitrual private gateway one your VPC and a **CGW** customer gateway on your data center. After all this , you should enable route propagation
-![alt text](image-186.png)
-![alt text](image-187.png)
+![alt text](assets/image-186.webp)
+![alt text](assets/image-187.webp)
 
 ## Direct Connect (DX)
 - provide a dedicated private connection from a remote network to your VPC
 - different from VPN but still need a VGW
 - able to access AWS resources in one connection
 - is not public connection
-![alt text](image-188.png)
+![alt text](assets/image-188.webp)
 
 - **If you want to connect to multiple VPC**: use **DX Gateway**
-![alt text](image-189.png)
+![alt text](assets/image-189.webp)
  
 **Warning, DX usally takes more than a MONTH to establish**
-![alt text](image-190.png)
-![alt text](image-191.png)
-![alt text](image-192.png)
+![alt text](assets/image-190.webp)
+![alt text](assets/image-191.webp)
+![alt text](assets/image-192.webp)
 
 - DX IS expensivee, using S2S VPN as a backup
 
@@ -1413,36 +1413,36 @@ RDS, ElastiCache, Redshift, WorkSpaces, NATGW,Transit Gateway ...
 - network topology can be DIFFICULT TO HANDLE
 - Transit Gateway simplify this
 - only way to support multi-cast 
-![alt text](image-193.png)
-![alt text](image-194.png)
-![alt text](image-195.png)
+![alt text](assets/image-193.webp)
+![alt text](assets/image-194.webp)
+![alt text](assets/image-195.webp)
 
 ## Traffic Mirroring
 - mirroring traffic from A TO B optional with filters for troubleshooting
 
 ## IPV6
-![alt text](image-196.png)
+![alt text](assets/image-196.webp)
 
 ## VPC session summary
-![alt text](image-197.png)
-![alt text](image-198.png)
-![alt text](image-199.png)
+![alt text](assets/image-197.webp)
+![alt text](assets/image-198.webp)
+![alt text](assets/image-199.webp)
 
 ## VPC COST
 - free traffic in
 - free traffic within AZ
 - charged across AZs and regions
 - public is expensiver than private
-- ![alt text](image-200.png)
+- ![alt text](assets/image-200.webp)
 - to minimize cost:
   - less Egress Traffic
   - more Ingress Traffic
   - choose DX location that are co-locted in the same AWS region 
 - S3 cost
- - ![alt text](image-201.png)
+ - ![alt text](assets/image-201.webp)
 
 - gateway cost
-  - ![alt text](image-202.png)
+  - ![alt text](assets/image-202.webp)
 
 ## Protection of VPC
 - **Network Firewall**: protect your VPC outside it @ L3 TO L7
@@ -1465,28 +1465,28 @@ RDS, ElastiCache, Redshift, WorkSpaces, NATGW,Transit Gateway ...
 1. RPO: Recovery Point Objective
 1. RTO: Recovery Time Objective
 
-![alt text](image-203.png)
+![alt text](assets/image-203.webp)
 - Strategies to DR
   - Backup and Recovery
   - Pilot Light: a small version of app always running in cloud 
   - Warm Standby
   - Multi-Site
   - All Multi Region
-  - ![alt text](image-204.png)
+  - ![alt text](assets/image-204.webp)
 
 ## DMS Database Migration Service
-![alt text](image-205.png)
+![alt text](assets/image-205.webp)
 - using SCT(Schema Convertion tool) to convert OLTP to SQL and OLAP to Redshift
 
-![alt text](image-206.png)
+![alt text](assets/image-206.webp)
 
 ## AWS Backup
 - a center place for backup everything
-![alt text](image-207.png)
+![alt text](assets/image-207.webp)
 
 ## AWS application Discovery Service and migration service
-- ![alt text](image-208.png)
-- ![alt text](image-209.png)
+- ![alt text](assets/image-208.webp)
+- ![alt text](assets/image-209.webp)
 
 ---
 <br>
@@ -1499,10 +1499,10 @@ RDS, ElastiCache, Redshift, WorkSpaces, NATGW,Transit Gateway ...
 
 # Chapter 23: Strategies 
 ## Event Processing
-![alt text](image-210.png)
-![alt text](image-211.png)
+![alt text](assets/image-210.webp)
+![alt text](assets/image-211.webp)
 ## Caching
-![alt text](image-212.png)
+![alt text](assets/image-212.webp)
 
 ## HPC
 - Data Management and Transfer
@@ -1550,30 +1550,30 @@ RDS, ElastiCache, Redshift, WorkSpaces, NATGW,Transit Gateway ...
 ## Deploying and Managing Infrastructure at Scale Section
 - CloudFormation
 
-![alt text](image-213.png)
+![alt text](assets/image-213.webp)
 - Benifits:
   - Infrastrutres as codes
   - save costs
   - great for productivity
   - don't re-invent the wheel
   - support almost all services
-![alt text](image-214.png)
-![alt text](image-215.png)
+![alt text](assets/image-214.webp)
+![alt text](assets/image-215.webp)
 
 - SES: simple email service
-![alt text](image-216.png)
+![alt text](assets/image-216.webp)
 
 - Amazon Pinpoint for ADs and Marketing
-![alt text](image-217.png)
+![alt text](assets/image-217.webp)
 
 - Systems Manager SSM Sesion Manager: no SSH or port 22 for EC2 connection
-![alt text](image-218.png)
+![alt text](assets/image-218.webp)
 
 - Cost Explorer: literally
 - Cost Anomaly Detection: Literally
 
 - AWS outposts
-![alt text](image-219.png)
+![alt text](assets/image-219.webp)
  hybrid cloud but further
 
 - AWS batch
@@ -1585,17 +1585,17 @@ RDS, ElastiCache, Redshift, WorkSpaces, NATGW,Transit Gateway ...
   - You submit or schedule batch jobs and AWS Batch does the rest!
   - Batch jobs are defined as Docker images and run on ECS
   - Helpful for cost optimizations and focusing less on the infrastructure
-![alt text](image-220.png)
+![alt text](assets/image-220.webp)
 
 - AppFLOW
-![alt text](image-221.png)
+![alt text](assets/image-221.webp)
 
 - AWS Amplify: build your fullstack app or web using all bucket of AWS
-![alt text](image-222.png)
+![alt text](assets/image-222.webp)
 - kind of like beanstalk
 
 - Instance Scheduler: literally but through CloudFormation
-![alt text](image-223.png)
+![alt text](assets/image-223.webp)
 
   ---
 <br>
@@ -1607,12 +1607,12 @@ RDS, ElastiCache, Redshift, WorkSpaces, NATGW,Transit Gateway ...
 <br>
 
 # Chapter 25: Whitepaper
-![alt text](image-224.png)
-![alt text](image-225.png)
+![alt text](assets/image-224.webp)
+![alt text](assets/image-225.webp)
 
 - Trusted Adviser: advices to do sth
 
 
-![alt text](image-226.png)
+![alt text](assets/image-226.webp)
 
 EOF
