@@ -1536,3 +1536,83 @@ RDS, ElastiCache, Redshift, WorkSpaces, NATGW,Transit Gateway ...
 - similar with ASG
 - ASG + EBS
   - use a lifecycle hook when main ASG is down to build a snapshot of EBS to S3. Afterwards create a new EBS volume with that snapshot
+
+  ---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 24: Other Services
+## Deploying and Managing Infrastructure at Scale Section
+- CloudFormation
+
+![alt text](image-213.png)
+- Benifits:
+  - Infrastrutres as codes
+  - save costs
+  - great for productivity
+  - don't re-invent the wheel
+  - support almost all services
+![alt text](image-214.png)
+![alt text](image-215.png)
+
+- SES: simple email service
+![alt text](image-216.png)
+
+- Amazon Pinpoint for ADs and Marketing
+![alt text](image-217.png)
+
+- Systems Manager SSM Sesion Manager: no SSH or port 22 for EC2 connection
+![alt text](image-218.png)
+
+- Cost Explorer: literally
+- Cost Anomaly Detection: Literally
+
+- AWS outposts
+![alt text](image-219.png)
+ hybrid cloud but further
+
+- AWS batch
+  - Fully managed batch processing at any scale
+  - Efficiently run 100,000s of computing batch jobs on AWS
+  - A "batch" job is a job with a start and an end (opposed to continuous)
+  - Batch will dynamically launch EC2 instances or Spot Instances
+  - AWS Batch provisions the right amount of compute / memory
+  - You submit or schedule batch jobs and AWS Batch does the rest!
+  - Batch jobs are defined as Docker images and run on ECS
+  - Helpful for cost optimizations and focusing less on the infrastructure
+![alt text](image-220.png)
+
+- AppFLOW
+![alt text](image-221.png)
+
+- AWS Amplify: build your fullstack app or web using all bucket of AWS
+![alt text](image-222.png)
+- kind of like beanstalk
+
+- Instance Scheduler: literally but through CloudFormation
+![alt text](image-223.png)
+
+  ---
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# Chapter 25: Whitepaper
+![alt text](image-224.png)
+![alt text](image-225.png)
+
+- Trusted Adviser: advices to do sth
+
+
+![alt text](image-226.png)
+
+EOF
