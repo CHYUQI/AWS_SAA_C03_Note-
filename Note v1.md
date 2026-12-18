@@ -458,8 +458,8 @@ Here is a example of Instance name:
 - **Weighted**: DNS records must has same name and types  
 - **Latency-based**: redirected to the resource that has lowest latency
 - **Failover**: automatically routing DNS records to the healthy ones. One primary and multiple secondary
-- **Geolocation**: based on the user where they are located. You should create a default records for it, kind of like switch-case.
-- **Geoproximity**: route the traffic based on your bias of region
+- **Geolocation**: based on the user where they are located **According to label**. You should create a default records for it, kind of like switch-case.
+- **Geoproximity**: route the traffic based on your bias of region with **real ip location**, geolocation doesnt know where the hell your resources is 
 - **ip based**: EZ for performance enhancing and reduce network costs
 - **Multi-Value**: routing traffic to multiple resources
 14. Health Check of Router53 only works for public resources.
@@ -584,7 +584,7 @@ the B server can do **Preflight Request** only when CORS is allowed and ACAO is 
 ![alt text](assets/image-42.webp)![alt text](assets/image-43.webp)
 34. MFA Delete is a Feature for S3.
 1. S3 Access Logs: the logs would be logged into another same region S3 bucket
-1. Presigned-URL is for temporary access to the private S3 which has expiration for the user not the owner.
+1. Presigned-URL is for **temporary access** to the private S3 which has expiration for the user not the owner.
 1. Glacier Vault lock: Object can't be deleted
 1. Objectlock: when versioning is enabled, can set the version that can't be deleted![alt text](assets/image-44.webp)
 1. S3 Access Point: ![alt text](assets/image-45.webp)
@@ -601,6 +601,7 @@ the B server can do **Preflight Request** only when CORS is allowed and ACAO is 
 <br>
 
 # Chapter 9: CloudFront CDN
+1. **For CloudFront distributions with custom domain names, ACM public certificates must be requested from us-east-1.**
 1. Origins: S3 Buckets, VPC Origin(Private Only) or Custom Origin(HTTP)
 1. CloudFront at a high level:
 - CloudFront Edge Location
@@ -1286,6 +1287,7 @@ compliance) across all and future accounts in your Organization
 - auto security assessment for EC2 instances, ECR images, lambda, 
 - CVE search and network reachability
 
+## AWS Security Hub performs security best practice checks, aggregates alerts, and enables automated remediation.
 
 ---
 <br>
